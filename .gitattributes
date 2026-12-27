@@ -1,3 +1,4 @@
 /mvnw text eol=lf
 back/mvnw text eol=lf
 *.cmd text eol=crlf
+graphify-out/graph.json merge=graphify

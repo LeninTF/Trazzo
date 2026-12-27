@@ -1,0 +1,1 @@
+{"nodes": [{"id": "github_workflows_commitlint", "label": "Commitlint workflow", "file_type": "code", "source_file": ".github/workflows/commitlint.yml", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null, "_origin": "semantic"}], "edges": [], "hyperedges": []}

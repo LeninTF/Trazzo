@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_github_scripts_cleanup_ghcr_ps1", "label": "cleanup-ghcr.ps1", "file_type": "code", "source_file": ".github/scripts/cleanup-ghcr.ps1", "source_location": "L1"}], "edges": [], "raw_calls": []}
