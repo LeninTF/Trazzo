@@ -12,7 +12,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - run: node scripts/floor-guard.mjs --base origin/${{ github.base_ref }}
+      - run: node scripts/floor-guard.mjs --base "origin/$BASE_REF"
+        env:
+          BASE_REF: ${{ github.base_ref }}
 
   semgrep:
     name: Semgrep

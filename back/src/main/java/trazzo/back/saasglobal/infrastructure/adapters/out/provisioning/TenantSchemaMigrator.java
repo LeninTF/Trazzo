@@ -7,7 +7,6 @@ import java.sql.Statement;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Pattern;
 import javax.sql.DataSource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -36,7 +35,6 @@ import org.springframework.stereotype.Component;
 public class TenantSchemaMigrator implements ApplicationRunner {
 
     private static final String MIGRATION_PATH = "db/tenant/migration/";
-    private static final Pattern VALID_SCHEMA = Pattern.compile("^[a-z0-9_]+$");
 
     private final JdbcTemplate jdbc;
     private final DataSource rawDataSource;
@@ -70,26 +68,23 @@ public class TenantSchemaMigrator implements ApplicationRunner {
             String tenantId = row.get("id") != null ? row.get("id").toString() : "unknown";
             String schemaName = (String) row.get("schema_name");
             try {
-                migrateTenant(tenantId, schemaName);
+                migrateTenant(tenantId, new SchemaIdentifier(schemaName));
             } catch (Exception e) {
                 log.error("Failed to migrate tenant {} (schema {}): {}", tenantId, schemaName, e.getMessage());
             }
         }
     }
 
-    // Schema is validated against VALID_SCHEMA immediately below before being concatenated;
+    // SchemaIdentifier only holds allow-listed names, so it is safe to concatenate;
     // SET search_path cannot use a JDBC bind parameter for the identifier.
     @SuppressWarnings("java:S2077")
-    private void migrateTenant(String tenantId, String schemaName) {
-        if (schemaName == null || !VALID_SCHEMA.matcher(schemaName).matches()) {
-            throw new TenantProvisioningException("Invalid schema name for tenant " + tenantId + ": " + schemaName, null);
-        }
+    private void migrateTenant(String tenantId, SchemaIdentifier schema) {
         try (Connection conn = rawDataSource.getConnection()) {
             try (Statement stmt = conn.createStatement()) {
                 // public is functionally redundant for gen_random_uuid() (pg_catalog-builtin
                 // since PG13, always implicitly searched first) but kept for defense in depth
                 // and to match TenantAwareDataSource's runtime search_path exactly.
-                stmt.execute("SET search_path TO \"" + schemaName + "\", public");
+                stmt.execute("SET search_path TO " + schema.quoted() + ", public");
             }
             Resource[] resources = resourceResolver.getResources("classpath:" + MIGRATION_PATH + "*.sql");
             // Each script runs independently: this migrator has no per-tenant applied-migration
@@ -100,15 +95,15 @@ public class TenantSchemaMigrator implements ApplicationRunner {
                     .forEach(script -> {
                         try {
                             ScriptUtils.executeSqlScript(conn, script);
-                            log.info("Executed {} on tenant {} (schema {})", script.getFilename(), tenantId, schemaName);
+                            log.info("Executed {} on tenant {} (schema {})", script.getFilename(), tenantId, schema.name());
                         } catch (Exception e) {
                             log.error("Failed to execute {} on tenant {} (schema {}): {}",
-                                    script.getFilename(), tenantId, schemaName, e.getMessage());
+                                    script.getFilename(), tenantId, schema.name(), e.getMessage());
                         }
                     });
-            log.info("Migrated tenant {} (schema {})", tenantId, schemaName);
+            log.info("Migrated tenant {} (schema {})", tenantId, schema.name());
         } catch (SQLException | IOException e) {
-            throw new TenantProvisioningException("Failed to migrate tenant schema: " + schemaName, e);
+            throw new TenantProvisioningException("Failed to migrate tenant schema: " + schema.name(), e);
         }
     }
 }

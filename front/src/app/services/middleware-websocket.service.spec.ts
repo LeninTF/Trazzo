@@ -69,8 +69,8 @@ describe('MiddlewareWebSocketService', () => {
     });
 
     it('should use custom url', () => {
-      service.connect('ws://custom:9002/');
-      expect((window as any).WebSocket).toHaveBeenCalledWith('ws://custom:9002/');
+      service.connect('wss://custom:9002/');
+      expect((window as any).WebSocket).toHaveBeenCalledWith('wss://custom:9002/');
     });
 
     it('should disconnect existing connection first', () => {
