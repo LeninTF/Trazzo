@@ -139,3 +139,8 @@ reason = "tar: Solo desarrollo (pacote, en ng add y ng update). tar 8 rompe la e
 id = "GHSA-xm6h-2993-3ch9"
 ignoreUntil = 2027-03-28
 reason = "tar: Solo desarrollo (pacote, en ng add y ng update). tar 8 rompe la extracción de paquetes"
+
+[[IgnoredVulns]]
+id = "GHSA-9pfw-68pj-348w"
+ignoreUntil = 2027-03-28
+reason = "tar: Solo desarrollo (pacote, en ng add y ng update). tar 8 rompe la extracción de paquetes"
