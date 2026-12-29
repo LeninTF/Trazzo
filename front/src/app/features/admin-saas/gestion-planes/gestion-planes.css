@@ -87,7 +87,7 @@
 .plan-card__sku {
 	font-size: 0.72rem;
 	font-weight: 600;
-	color: #8190aa;
+	color: #626e83;
 	background: #f4f7fd;
 	padding: 0.15rem 0.5rem;
 	border-radius: 0.4rem;
@@ -498,7 +498,7 @@
 	border: 1px solid #fecaca;
 	border-radius: 0.65rem;
 	background: #fef2f2;
-	color: #dc2626;
+	color: #d32424;
 	font-size: 0.85rem;
 	font-weight: 600;
 	cursor: pointer;
@@ -643,12 +643,12 @@
 
 .status-badge--active {
 	background: #d1fae5;
-	color: #059669;
+	color: #007854;
 }
 
 .status-badge--vencido {
 	background: #fee2e2;
-	color: #dc2626;
+	color: #c12020;
 }
 
 .status-badge--pendiente {
@@ -915,7 +915,7 @@
 	padding: 0.5rem 1rem;
 	border: 0;
 	border-radius: 0.65rem;
-	background: #ef4444;
+	background: #d23b3b;
 	color: #ffffff;
 	font-size: 0.85rem;
 	font-weight: 600;
@@ -923,3 +923,10 @@
 	transition: background 160ms;
 }
 .btn-reject-custom:hover { background: #dc2626; }
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-card {
+    animation: none;
+    transition: none;
+  }
+}

@@ -467,3 +467,10 @@
 		transition-duration: 0ms !important;
 	}
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .form-info-strip {
+    animation: none;
+    transition: none;
+  }
+}

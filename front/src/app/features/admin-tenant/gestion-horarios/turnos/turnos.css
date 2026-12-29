@@ -32,7 +32,7 @@
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
-  transition: all 200ms ease;
+  transition: box-shadow 200ms ease, transform 200ms ease;
   cursor: pointer;
 }
 .gh-btn-primary-sm:hover {
@@ -50,13 +50,13 @@
   border: none;
   font-size: 14px;
   cursor: pointer;
-  transition: all 160ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
   flex-shrink: 0;
 }
-.gh-icon-btn-success { background: #d1fae5; color: #059669; }
-.gh-icon-btn-success:hover { background: #059669; color: #fff; }
-.gh-icon-btn-danger { background: #fef2f2; color: #ef4444; }
-.gh-icon-btn-danger:hover { background: #ef4444; color: #fff; }
+.gh-icon-btn-success { background: #d1fae5; color: #007854; }
+.gh-icon-btn-success:hover { background: #02845c; color: #fff; }
+.gh-icon-btn-danger { background: #fef2f2; color: #c93838; }
+.gh-icon-btn-danger:hover { background: #d23b3b; color: #fff; }
 .gh-icon-btn-ghost { background: transparent; color: var(--page-muted); }
 .gh-icon-btn-ghost:hover { background: var(--page-blue-soft); color: var(--page-blue); }
 
@@ -96,7 +96,7 @@
   border: 1px solid var(--page-border);
   border-radius: 1.25rem;
   overflow: hidden;
-  transition: all 220ms ease;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
   margin-bottom: 14px;
 }
 .turno-card:hover {
@@ -155,7 +155,7 @@
   font-weight: 500;
   color: var(--page-muted);
   cursor: pointer;
-  transition: all 160ms ease;
+  transition: background-color 160ms ease, color 160ms ease;
   text-align: left;
 }
 .turno-collapse:hover {
@@ -215,7 +215,7 @@
   background: var(--page-surface);
   border: 1px solid var(--page-border);
   border-radius: 12px;
-  transition: all 160ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 .horario-card:hover {
   border-color: rgba(30,64,175,0.2);
@@ -277,7 +277,7 @@
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 180ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease;
 }
 .turno-add-horario:hover {
   background: var(--page-blue-soft);
@@ -356,7 +356,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 160ms ease;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 .gh-modal-close:hover { background: #f1f5f9; color: var(--page-ink); }
 .gh-modal-body { padding: 20px 28px; }
@@ -400,7 +400,7 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 180ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 .gh-btn-ghost:hover { border-color: var(--page-blue); color: var(--page-blue); background: var(--page-blue-soft); }
 
@@ -413,7 +413,16 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 180ms ease;
+  transition: box-shadow 180ms ease, transform 180ms ease, opacity 180ms ease;
 }
 .gh-btn-primary:hover:not(:disabled) { box-shadow: 0 6px 16px rgba(30,64,175,0.25); transform: translateY(-2px); }
 .gh-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-btn-primary-sm,
+  .gh-btn-primary,
+  .gh-modal-dialog {
+    animation: none;
+    transition: none;
+  }
+}

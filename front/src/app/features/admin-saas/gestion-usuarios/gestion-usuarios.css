@@ -124,7 +124,7 @@
 
 .btn--outline:hover { background: #f5f8ff; border-color: rgba(30, 64, 175, 0.2); }
 
-.btn--danger { background: #ef4444; color: #ffffff; }
+.btn--danger { background: #d23b3b; color: #ffffff; }
 .btn--danger:hover { background: #dc2626; }
 
 .btn--sm { padding: 0.35rem 0.7rem; font-size: 0.8rem; }
@@ -144,7 +144,7 @@
 }
 
 .btn-icon:hover { background: #eef2f9; color: #1e40af; }
-.btn-icon--danger:hover { background: #fef2f2; color: #dc2626; }
+.btn-icon--danger:hover { background: #fef2f2; color: #d32424; }
 
 /* ── Table ── */
 .table-wrap {
@@ -244,8 +244,8 @@
 }
 
 .role-badge--superadmin { background: #eef2ff; color: #4338ca; }
-.role-badge--soporte { background: #f0fdf4; color: #16a34a; }
-.role-badge--facturacion { background: #fffbeb; color: #d97706; }
+.role-badge--soporte { background: #f0fdf4; color: #11833b; }
+.role-badge--facturacion { background: #fffbeb; color: #a85b00; }
 
 /* ── Status ── */
 .status {
@@ -437,7 +437,7 @@
 	height: 1.6rem;
 	border-radius: 999px;
 	background: #eef2f6;
-	color: #7a8aa6;
+	color: #5d697f;
 	font-size: 0.78rem;
 	font-weight: 700;
 	transition: background 200ms, color 200ms;
@@ -556,7 +556,7 @@
 	border-radius: 999px;
 	border: 2px dashed rgba(30, 64, 175, 0.15);
 	background: #f9fbfe;
-	color: #94a3b8;
+	color: #687381;
 	font-size: 1.5rem;
 	cursor: pointer;
 	transition: border-color 160ms, background 160ms;

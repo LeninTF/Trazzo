@@ -274,7 +274,7 @@
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   overflow: hidden;
-  transition: all 0.15s;
+  transition: border-color 0.15s;
 }
 
 .area-item:hover {
@@ -304,7 +304,7 @@
   cursor: pointer;
   opacity: 0.6;
   margin-left: 6px;
-  transition: all 0.15s;
+  transition: opacity 0.15s;
 }
 
 .area-item__name i:hover {
@@ -352,7 +352,7 @@
   padding: 8px 10px;
   border: 1px solid transparent;
   border-radius: 8px;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s;
 }
 
 .departamento-item:hover {
@@ -370,7 +370,7 @@
   cursor: pointer;
   opacity: 0.6;
   margin-left: 6px;
-  transition: all 0.15s;
+  transition: opacity 0.15s;
 }
 
 .departamento-item__name i:hover {
@@ -437,7 +437,7 @@
   padding: 10px 20px;
   font-size: 13px;
   font-weight: 600;
-  transition: all 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s, padding 0.2s, text-decoration 0.2s, font-size 0.2s;
   cursor: pointer;
   border: none;
 }
@@ -571,7 +571,7 @@
   border-radius: var(--radius-md);
   font-size: 14px;
   color: var(--text-dark);
-  transition: all 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 textarea.form-control {
@@ -725,5 +725,13 @@ textarea.form-control {
   
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .sede-card {
+    animation: none;
+    transition: none;
   }
 }

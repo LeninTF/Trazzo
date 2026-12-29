@@ -57,7 +57,7 @@
 	font-size: 0.85rem;
 	font-weight: 600;
 	cursor: pointer;
-	transition: all 160ms ease;
+	transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 .notif-filtro-btn:hover {

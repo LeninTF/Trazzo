@@ -70,7 +70,7 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.2s, box-shadow 0.2s;
 }
 
 .ha-btn--primary:hover {
@@ -102,7 +102,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
   color: var(--text-muted);
 }
 
@@ -467,5 +467,12 @@
   .ha-table thead th,
   .ha-table tbody td {
     padding: 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ha-metric {
+    animation: none;
+    transition: none;
   }
 }

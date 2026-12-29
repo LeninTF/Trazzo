@@ -618,3 +618,23 @@ input:focus, textarea:focus {
 	50% { transform: scale(1.06); }
 	100% { transform: scale(1); }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .back-button,
+  .accordion summary,
+  .accordion-body,
+  .checkout-actions button,
+  .animate-fade-up,
+  .animate-slide-in,
+  .progress-steps .is-active,
+  .summary-card dl div,
+  .form-card:hover,
+  input[type='text'],
+  input[type='email'],
+  input[type='tel'],
+  select,
+  textarea {
+    animation: none;
+    transition: none;
+  }
+}

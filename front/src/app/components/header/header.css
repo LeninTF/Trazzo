@@ -496,3 +496,9 @@
 	align-items: center;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .icon-button {
+    animation: none;
+    transition: none;
+  }
+}

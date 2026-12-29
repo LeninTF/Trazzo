@@ -399,3 +399,10 @@
     font-size: 1rem;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .help-page__card {
+    animation: none;
+    transition: none;
+  }
+}

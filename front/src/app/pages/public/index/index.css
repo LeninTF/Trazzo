@@ -1372,3 +1372,10 @@
 		opacity: 1;
 	}
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-socials a {
+    animation: none;
+    transition: none;
+  }
+}

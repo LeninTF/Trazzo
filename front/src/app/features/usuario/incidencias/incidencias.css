@@ -59,7 +59,7 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, opacity 0.2s;
 }
 
 .inc-btn--primary {
@@ -169,7 +169,7 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 0.15s, color 0.15s;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -516,7 +516,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.2s, color 0.2s;
   font-size: 14px;
 }
 
@@ -672,7 +672,7 @@
   justify-content: center;
   cursor: pointer;
   color: var(--text-muted);
-  transition: all 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .file-upload__remove:hover {
@@ -795,7 +795,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
   flex-shrink: 0;
 }
 
@@ -861,5 +861,13 @@
   }
   .detail-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inc-metric,
+  .modal-container {
+    animation: none;
+    transition: none;
   }
 }

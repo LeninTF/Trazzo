@@ -28,7 +28,7 @@
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
-  transition: all 200ms ease;
+  transition: box-shadow 200ms ease, transform 200ms ease;
   cursor: pointer;
 }
 
@@ -84,7 +84,7 @@
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 160ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   margin-top: 22px;
 }
 
@@ -186,12 +186,12 @@
   border: none;
   font-size: 14px;
   cursor: pointer;
-  transition: all 160ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 
 .btn-icon-danger {
   background: #fef2f2;
-  color: #ef4444;
+  color: #c93838;
 }
 
 .btn-icon-danger:hover {
@@ -245,7 +245,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 160ms ease;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
 .asig-modal-close:hover {
@@ -293,7 +293,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 160ms ease;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
 .btn-close-custom:hover {
@@ -361,7 +361,7 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 180ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 .btn-ghost-sm:hover {
@@ -379,7 +379,7 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 180ms ease;
+  transition: box-shadow 180ms ease, transform 180ms ease, opacity 180ms ease;
 }
 
 .btn-primary-sm:hover:not(:disabled) {
@@ -390,4 +390,13 @@
 .btn-primary-sm:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-gh-sm-primary,
+  .btn-primary-sm,
+  .asig-modal-dialog {
+    animation: none;
+    transition: none;
+  }
 }

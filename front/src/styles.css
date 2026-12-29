@@ -71,3 +71,11 @@ header.hero .navbar .btn-primary,
 
 
 /* You can add global styles to this file, and also import other style files */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    animation: none;
+    transition: none;
+    scroll-behavior: auto;
+  }
+}

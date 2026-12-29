@@ -58,7 +58,7 @@
   border-radius: var(--radius-md);
   font-size: 14px;
   font-weight: 600;
-  transition: all 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
   cursor: pointer;
   background: var(--white);
   color: var(--primary);
@@ -79,7 +79,7 @@
   border: 1px solid var(--border-color) !important;
   border-radius: var(--radius-lg) !important;
   box-shadow: var(--shadow-sm);
-  transition: all 0.2s;
+  transition: box-shadow 0.2s, transform 0.2s;
 }
 
 .card:hover {
@@ -148,7 +148,7 @@
 
 /* ===== LISTA DE EVENTOS ===== */
 .evento-item {
-  transition: all 0.2s;
+  transition: background-color 0.2s;
   cursor: default;
 }
 
@@ -175,7 +175,7 @@
   color: var(--text-muted);
   font-size: 16px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.2s, color 0.2s;
   padding: 4px 8px;
   border-radius: 8px;
 }
@@ -187,7 +187,7 @@
 
 /* ===== ESCÁNERES ===== */
 .escaner-item {
-  transition: all 0.2s;
+  transition: background-color 0.2s;
   border-radius: var(--radius-md);
   padding: 8px;
   margin: -8px -8px 0 -8px;
@@ -218,7 +218,7 @@
   border-radius: var(--radius-md);
   font-size: 13px;
   font-weight: 600;
-  transition: all 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
   cursor: pointer;
   background: var(--white);
   color: var(--primary);
@@ -388,7 +388,7 @@
   font-size: 14px;
   color: var(--text-dark);
   background: var(--white);
-  transition: all 0.15s;
+  transition: border-color 0.15s, color 0.15s, box-shadow 0.15s, font-size 0.15s;
 }
 
 .registrar-input:focus,
@@ -476,7 +476,7 @@
   border-radius: var(--radius-md);
   font-size: 13px;
   font-weight: 600;
-  transition: all 0.2s;
+  transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s;
   cursor: pointer;
 }
 
@@ -495,7 +495,7 @@
   border-radius: var(--radius-md);
   font-size: 13px;
   font-weight: 600;
-  transition: all 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
   cursor: pointer;
 }
 
@@ -611,7 +611,7 @@
   color: var(--text-muted);
   font-size: 16px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.2s, color 0.2s;
   padding: 6px;
   border-radius: 8px;
   display: flex;
@@ -690,7 +690,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s, padding 0.15s, font-size 0.15s;
 }
 
 .btn-toolbar:hover:not(:disabled) { background: #f1f5f9; }
@@ -843,3 +843,12 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .btn-refrescar,
+  .card,
+  .btn-registrar-nuevo,
+  .btn-registrar-dispositivo {
+    animation: none;
+    transition: none;
+  }
+}
