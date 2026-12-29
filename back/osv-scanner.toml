@@ -1,0 +1,51 @@
+# Excepciones registradas en CONSTRAINTS.md; caducan solas en ignoreUntil.
+
+[[IgnoredVulns]]
+id = "GHSA-j78m-9g88-c867"
+ignoreUntil = 2027-03-28
+reason = "io.jsonwebtoken:jjwt-impl: Sin parche publicado. JwtService solo verifica JWS (verifyWith/parseSignedClaims), sin clave de descifrado JWE"
+
+[[IgnoredVulns]]
+id = "GHSA-qrf8-rpgm-gx6r"
+ignoreUntil = 2027-03-28
+reason = "org.springframework.boot:spring-boot-autoconfigure: Corregido solo en Spring Boot 4. El código no usa EndpointRequest ni PathRequest"
+
+[[IgnoredVulns]]
+id = "GHSA-vj7f-9q44-g5xv"
+ignoreUntil = 2027-03-28
+reason = "org.springframework.security:spring-security-web: Corregido solo en Spring Security 7. Exposición no descartada"
+
+[[IgnoredVulns]]
+id = "GHSA-jvvm-h938-83p5"
+ignoreUntil = 2027-03-28
+reason = "org.springframework.security:spring-security-web: Corregido solo en Spring Security 7. El código no usa ELRequestMatcher"
+
+[[IgnoredVulns]]
+id = "GHSA-96vf-qc2m-7q49"
+ignoreUntil = 2027-03-28
+reason = "org.springframework:spring-beans: Corregido solo en Spring Framework 7. Exposición no descartada"
+
+[[IgnoredVulns]]
+id = "GHSA-53cv-4frm-9p27"
+ignoreUntil = 2027-03-28
+reason = "org.springframework:spring-web: Corregido solo en Spring Framework 7. El proyecto usa Tomcat, no Jetty reactivo"
+
+[[IgnoredVulns]]
+id = "GHSA-549f-4rpc-3rw9"
+ignoreUntil = 2027-03-28
+reason = "org.springframework:spring-web: Corregido solo en Spring Framework 7. El código no usa EscapedErrors ni htmlEscape"
+
+[[IgnoredVulns]]
+id = "GHSA-cqhh-73qg-8434"
+ignoreUntil = 2027-03-28
+reason = "org.springframework:spring-webmvc: Corregido solo en Spring Framework 7. El código no usa SSE funcional"
+
+[[IgnoredVulns]]
+id = "GHSA-j9f9-w8pj-32f8"
+ignoreUntil = 2027-03-28
+reason = "org.springframework:spring-webmvc: Corregido solo en Spring Framework 7. El código no renderiza fragmentos por SSE"
+
+[[IgnoredVulns]]
+id = "GHSA-pc63-qcmh-9cmg"
+ignoreUntil = 2027-03-28
+reason = "org.springframework:spring-webmvc: Corregido solo en Spring Framework 7. El código no usa XsltView"

@@ -3,7 +3,6 @@ package trazzo.back.saasglobal.infrastructure.adapters.out.provisioning;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.util.regex.Pattern;
 import javax.sql.DataSource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -25,7 +24,6 @@ import trazzo.back.saasglobal.domain.model.multitenancy.TenantSettings;
 public class TenantSchemaProvisioningAdapter implements TenantSchemaProvisioningPort {
 
     private static final String SCHEMA_SCRIPT = "db/tenant/V1__tenant_db.sql";
-    private static final Pattern VALID_SCHEMA = Pattern.compile("^[a-z0-9_]+$");
 
     private final DataSource rawDataSource;
 
@@ -36,13 +34,13 @@ public class TenantSchemaProvisioningAdapter implements TenantSchemaProvisioning
     @Override
     public TenantSettings provisionNew(String tenantId, String subDomain) {
         String schemaName = TenantSettings.deriveSchemaName(subDomain);
-        provisionSchema(schemaName);
+        provisionSchema(new SchemaIdentifier(schemaName));
         return TenantSettings.of(tenantId, schemaName);
     }
 
     @Override
     public void provisionExisting(TenantSettings settings) {
-        provisionSchema(settings.getSchemaName());
+        provisionSchema(new SchemaIdentifier(settings.getSchemaName()));
     }
 
     /**
@@ -50,48 +48,42 @@ public class TenantSchemaProvisioningAdapter implements TenantSchemaProvisioning
      * master transaction failed afterward. Errors are logged, not rethrown.
      */
     @Override
-    @SuppressWarnings("java:S2077")
     public void deprovision(String schemaName) {
         try {
-            validateIdentifier(schemaName);
-            try (Connection conn = rawDataSource.getConnection();
-                    Statement stmt = conn.createStatement()) {
-                stmt.execute("DROP SCHEMA IF EXISTS \"" + schemaName + "\" CASCADE");
-            }
+            dropSchema(new SchemaIdentifier(schemaName));
         } catch (Exception e) {
             log.warn("Best-effort deprovision failed for schema '{}': {}", schemaName, e.getMessage());
         }
     }
 
-    // Identifier is sanitized to [a-z0-9_] by validateIdentifier() before this ever runs.
+    // SchemaIdentifier only holds names already restricted to [a-z0-9_].
     @SuppressWarnings("java:S2077")
-    private void provisionSchema(String schemaName) {
-        validateIdentifier(schemaName);
-        createSchema(schemaName);
+    private void provisionSchema(SchemaIdentifier schema) {
+        createSchema(schema);
         try (Connection conn = rawDataSource.getConnection()) {
             try (Statement stmt = conn.createStatement()) {
                 // public is functionally redundant for gen_random_uuid() (pg_catalog-builtin
                 // since PG13, always implicitly searched first) but kept for defense in depth
                 // and to match TenantAwareDataSource's runtime search_path exactly.
-                stmt.execute("SET search_path TO \"" + schemaName + "\", public");
+                stmt.execute("SET search_path TO " + schema.quoted() + ", public");
             }
             ScriptUtils.executeSqlScript(conn, new ClassPathResource(SCHEMA_SCRIPT));
         } catch (Exception e) {
             // The schema was created by us (createSchema() above already succeeded), so a
             // failure past this point must not leave it behind half-populated — that would
             // block retrying the same subDomain (CREATE SCHEMA no longer tolerates a collision).
-            dropSchemaBestEffort(schemaName);
-            throw new TenantProvisioningException("Failed to provision schema: " + schemaName, e);
+            dropSchemaBestEffort(schema);
+            throw new TenantProvisioningException("Failed to provision schema: " + schema.name(), e);
         }
     }
 
     @SuppressWarnings("java:S2077")
-    private void createSchema(String schemaName) {
+    private void createSchema(SchemaIdentifier schema) {
         try (Connection conn = rawDataSource.getConnection();
                 Statement stmt = conn.createStatement()) {
-            stmt.execute("CREATE SCHEMA \"" + schemaName + "\"");
+            stmt.execute("CREATE SCHEMA " + schema.quoted());
         } catch (SQLException e) {
-            throw new TenantProvisioningException("Failed to provision schema: " + schemaName, e);
+            throw new TenantProvisioningException("Failed to provision schema: " + schema.name(), e);
         }
     }
 
@@ -99,32 +91,28 @@ public class TenantSchemaProvisioningAdapter implements TenantSchemaProvisioning
      * Drops the schema if it exists. Used by {@code TenantDataSeeder} to remove
      * orphaned schemas before {@link #provisionExisting} creates them fresh.
      */
-    @SuppressWarnings("java:S2077")
     public void recreateSchema(String schemaName) {
-        validateIdentifier(schemaName);
-        try (Connection conn = rawDataSource.getConnection();
-                Statement stmt = conn.createStatement()) {
-            stmt.execute("DROP SCHEMA IF EXISTS \"" + schemaName + "\" CASCADE");
+        try {
+            dropSchema(new SchemaIdentifier(schemaName));
         } catch (SQLException e) {
             throw new TenantProvisioningException("Failed to drop schema: " + schemaName, e);
         }
     }
 
     @SuppressWarnings("java:S2077")
-    private void dropSchemaBestEffort(String schemaName) {
+    private void dropSchema(SchemaIdentifier schema) throws SQLException {
         try (Connection conn = rawDataSource.getConnection();
                 Statement stmt = conn.createStatement()) {
-            stmt.execute("DROP SCHEMA IF EXISTS \"" + schemaName + "\" CASCADE");
-        } catch (SQLException dropEx) {
-            log.warn("Failed to drop orphaned schema '{}' after provisioning failure: {}",
-                    schemaName, dropEx.getMessage());
+            stmt.execute("DROP SCHEMA IF EXISTS " + schema.quoted() + " CASCADE");
         }
     }
 
-    private static void validateIdentifier(String value) {
-        if (value == null || !VALID_SCHEMA.matcher(value).matches()) {
-            throw new TenantProvisioningException(
-                    "Identifier contains unsafe characters: " + value, null);
+    private void dropSchemaBestEffort(SchemaIdentifier schema) {
+        try {
+            dropSchema(schema);
+        } catch (SQLException dropEx) {
+            log.warn("Failed to drop orphaned schema '{}' after provisioning failure: {}",
+                    schema.name(), dropEx.getMessage());
         }
     }
 }

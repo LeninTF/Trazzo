@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.5.14</version>
+        <version>3.5.16</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>trazzo</groupId>
@@ -30,6 +30,15 @@
         <java.version>21</java.version>
         <spring-modulith.version>1.4.11</spring-modulith.version>
         <aws-sdk.version>2.29.0</aws-sdk.version>
+        <!-- Security patches ahead of the versions Spring Boot 3.5.16 manages; drop each one once Boot catches up -->
+        <commons-lang3.version>3.18.0</commons-lang3.version>
+        <httpclient5.version>5.6.4</httpclient5.version>
+        <httpcore5.version>5.4.3</httpcore5.version>
+        <jackson-bom.version>2.21.10</jackson-bom.version>
+        <log4j2.version>2.25.5</log4j2.version>
+        <netty.version>4.1.142.Final</netty.version>
+        <postgresql.version>42.7.15</postgresql.version>
+        <tomcat.version>10.1.63</tomcat.version>
     </properties>
     <dependencies>
         <dependency>
@@ -166,6 +175,12 @@
     </dependencies>
     <dependencyManagement>
         <dependencies>
+            <!-- Transitive via sdk-java; 1.9.4 is vulnerable (GHSA-wxr5-93ph-8wr9) -->
+            <dependency>
+                <groupId>commons-beanutils</groupId>
+                <artifactId>commons-beanutils</artifactId>
+                <version>1.11.0</version>
+            </dependency>
             <dependency>
                 <groupId>org.springframework.modulith</groupId>
                 <artifactId>spring-modulith-bom</artifactId>

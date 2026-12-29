@@ -1,0 +1,1 @@
+{"nodes": [{"id": "gitguardian", "label": "GitGuardian config (ignore known secrets)", "file_type": "code", "source_file": ".gitguardian.yaml", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null, "_origin": "semantic"}], "edges": [], "hyperedges": []}

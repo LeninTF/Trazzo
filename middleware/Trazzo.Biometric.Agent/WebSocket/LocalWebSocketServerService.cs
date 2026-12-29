@@ -45,7 +45,7 @@ public sealed class LocalWebSocketServerService(
             AcceptLoopAsync(_serverCts.Token),
             DeviceMonitorLoopAsync(_serverCts.Token));
 
-        logger.LogInformation("WebSocket escuchando en {Url}", url.Replace("http://", "ws://"));
+        logger.LogInformation("WebSocket escuchando en {Url}", "ws" + url["http".Length..]);
         return _serverTask;
     }
 
