@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { firstValueFrom } from 'rxjs';
 import { ApiService } from '../../../../api/services/api.service';
 import { ToastService } from '../../../../services/toast.service';
+import { logRejection } from '../../../../shared/log-rejection';
 
 interface Horario {
   id: number;
@@ -40,7 +41,7 @@ export class TurnosComponent implements OnInit {
   activeHorarioTurnoId: number | null = null;
   editingHorarioKey: string | null = null;
 
-  constructor(private fb: FormBuilder) {
+  constructor(private readonly fb: FormBuilder) {
     this.turnoForm = this.fb.group({
       nombre: ['', [Validators.required, Validators.minLength(3)]],
     });
@@ -58,7 +59,7 @@ export class TurnosComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.cargarTurnos();
+    this.cargarTurnos().catch(logRejection);
   }
 
   async cargarTurnos(): Promise<void> {

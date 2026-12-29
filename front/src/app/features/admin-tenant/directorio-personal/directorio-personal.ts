@@ -14,6 +14,7 @@ import {
   type MiddlewareFingerprintQuality,
 } from '../../../services/middleware-websocket.service';
 import { FingerprintStoreService } from '../../../services/fingerprint-store.service';
+import { logRejection } from '../../../shared/log-rejection';
 
 export interface Personal {
   id: number;
@@ -148,7 +149,7 @@ export class DirectorioPersonal implements OnInit, OnDestroy {
   };
 
   ngOnInit(): void {
-    this.cargarPersonal();
+    this.cargarPersonal().catch(logRejection);
   }
 
   ngOnDestroy(): void {
@@ -251,7 +252,7 @@ export class DirectorioPersonal implements OnInit, OnDestroy {
 
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
-    if (input.files && input.files[0]) {
+    if (input.files?.[0]) {
       const file = input.files[0];
 
       if (file.size > 2 * 1024 * 1024) {
@@ -444,10 +445,7 @@ export class DirectorioPersonal implements OnInit, OnDestroy {
         this.enrolOperationLabel.set('Enrolando huella...');
         this.enrolInProgress.set(true);
         this.addEnrolLog(`Progreso: ${data.message}`, 'info');
-      })
-    );
-
-    this.unsubscribeEnrol.push(
+      }),
       this.middlewareWs.on('fingerprint.enroll.result', (msg) => {
         const data = msg as MiddlewareFingerprintEnrollResult;
         this.enrolCompleted.set(true);
@@ -483,10 +481,7 @@ export class DirectorioPersonal implements OnInit, OnDestroy {
           this.addEnrolLog(`Enrolamiento fallido: ${data.message}`, 'error');
           this.toastService.error(`Error al enrolar: ${data.message}`);
         }
-      })
-    );
-
-    this.unsubscribeEnrol.push(
+      }),
       this.middlewareWs.on('fingerprint.capture.result', (msg) => {
         const data = msg as any;
         if (data.fingerprintImageDataUrl) {

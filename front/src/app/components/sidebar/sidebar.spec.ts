@@ -95,7 +95,7 @@ describe('Sidebar', () => {
     it('should call logout, reset role state, and navigate to /login', () => {
       roleService.setUserInfo('Admin', 'admin@trazzo.pe');
       roleService.switchRole('admin-saas');
-      const navigateSpy = spyOn(router, 'navigateByUrl');
+      const navigateSpy = spyOn(router, 'navigateByUrl').and.resolveTo(true);
 
       component['cerrarSesion']();
 

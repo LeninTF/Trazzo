@@ -73,7 +73,7 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  transition: all 0.2s;
+  transition: box-shadow 0.2s, transform 0.2s;
 }
 
 .metric-card:hover {
@@ -179,7 +179,7 @@
   font-size: 14px;
   color: var(--text-dark);
   background: var(--white);
-  transition: all 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .form-control:focus,
@@ -354,7 +354,7 @@
   background: var(--white);
   color: var(--text-muted);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
   margin-right: 4px;
 }
 
@@ -374,7 +374,7 @@
   border-radius: var(--radius-md);
   font-size: 14px;
   font-weight: 600;
-  transition: all 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
   cursor: pointer;
   border: none;
 }
@@ -457,7 +457,7 @@
   background: var(--white);
   color: var(--text-dark);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
   text-decoration: none;
 }
 
@@ -609,7 +609,7 @@
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .modal-close:hover {
@@ -836,7 +836,7 @@
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.2s, border-color 0.2s;
   background: var(--white);
 }
 
@@ -1125,5 +1125,13 @@
   
   .modal-container--xlarge {
     max-width: calc(100% - 24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metric-card,
+  .modal-container {
+    animation: none;
+    transition: none;
   }
 }

@@ -69,7 +69,7 @@
   border-radius: var(--radius-md);
   font-size: 14px;
   font-weight: 600;
-  transition: all 0.2s;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
 
 .btn-export:hover {
@@ -408,7 +408,7 @@
   border-radius: var(--radius-md);
   font-size: 14px;
   font-weight: 600;
-  transition: all 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .btn-alerts:hover {
@@ -468,5 +468,12 @@
 
   .hero-value {
     font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metric-card {
+    animation: none;
+    transition: none;
   }
 }

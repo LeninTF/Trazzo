@@ -96,7 +96,7 @@
   font-size: 14px;
   color: var(--text-dark);
   background: var(--white);
-  transition: all 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .form-control:focus,
@@ -116,7 +116,7 @@
   border-radius: var(--radius-md);
   font-size: 14px;
   font-weight: 600;
-  transition: all 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
   cursor: pointer;
   border: none;
   white-space: nowrap;
@@ -253,7 +253,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .btn-action:hover {
@@ -328,7 +328,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .btn-close-modal:hover {
@@ -410,5 +410,12 @@
     text-align: left;
     font-weight: 600;
     color: var(--text-dark);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-content {
+    animation: none;
+    transition: none;
   }
 }

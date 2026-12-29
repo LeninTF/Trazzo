@@ -4,6 +4,7 @@ import { ApiService } from '../../../api/services/api.service';
 import type { IncidentProfile } from '../../../api/types';
 import { ToastService } from '../../../services/toast.service';
 import { downloadWithAuth } from '../../../shared/storage/download';
+import { logRejection } from '../../../shared/log-rejection';
 
 interface IncidenciaSolicitud {
   id: number;
@@ -111,7 +112,7 @@ export class Incidencias implements OnInit {
   }
 
   ngOnInit(): void {
-    this.cargarIncidencias();
+    this.cargarIncidencias().catch(logRejection);
   }
 
   async cargarIncidencias(): Promise<void> {
@@ -255,12 +256,13 @@ export class Incidencias implements OnInit {
     const a = this.solicitudes().filter(s => s.estado === 'Aprobado').length;
     const r = this.solicitudes().filter(s => s.estado === 'Rechazado').length;
     const fecha = new Date().toLocaleDateString('es-PE');
-    const esc = (v: string) => `"${(v ?? '').replace(/"/g, '""')}"`;
-    const lineas: string[] = [];
-    lineas.push(`"Reporte de Incidencias - ${fecha}"`);
-    lineas.push(`"Total: ${totales} | Pendientes: ${p} | Aprobadas: ${a} | Rechazadas: ${r}"`);
-    lineas.push('');
-    lineas.push(['Colaborador', 'Rol', 'Tipo', 'Periodo', 'Detalle', 'Estado', 'Descripción', 'Fecha Creación', 'Archivo Adjunto'].join(','));
+    const esc = (v: string) => `"${(v ?? '').replaceAll('"', '""')}"`;
+    const lineas: string[] = [
+      `"Reporte de Incidencias - ${fecha}"`,
+      `"Total: ${totales} | Pendientes: ${p} | Aprobadas: ${a} | Rechazadas: ${r}"`,
+      '',
+      ['Colaborador', 'Rol', 'Tipo', 'Periodo', 'Detalle', 'Estado', 'Descripción', 'Fecha Creación', 'Archivo Adjunto'].join(','),
+    ];
     for (const s of this.solicitudes()) {
       lineas.push([
         esc(s.colaborador), esc(s.rol), esc(s.tipo), esc(s.periodo), esc(s.detalle),

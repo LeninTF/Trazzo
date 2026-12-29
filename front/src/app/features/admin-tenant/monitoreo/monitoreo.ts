@@ -154,9 +154,7 @@ export class Monitoreo implements OnInit, OnDestroy {
   }
 
   get areaCruda(): string {
-    const q = this.fpQuality();
-    if (!q) return '—';
-    return `${q.foregroundCoveragePercent.toFixed(1)}%`;
+    return this.calidadEstimada;
   }
 
   get contraste(): string {
@@ -226,19 +224,13 @@ export class Monitoreo implements OnInit, OnDestroy {
         this.agregarEventoDeSistema(data.message);
         this.readerConnected.set(data.isConnected);
         this.readerDetail.set(data.isConnected ? 'Conectado' : 'Desconectado');
-      })
-    );
-
-    this.unsubscribeMw.push(
+      }),
       this.middlewareWs.on('device.connecting', (msg) => {
         const data = msg as MiddlewareDeviceStatusChanged;
         this.actualizarEscaneresPorMiddleware(data);
         this.readerConnected.set(false);
         this.readerDetail.set('Conectando...');
-      })
-    );
-
-    this.unsubscribeMw.push(
+      }),
       this.middlewareWs.on('device.status.result', (msg) => {
         const data = msg as any;
         const ok = Boolean(data.isConnected);
@@ -250,22 +242,13 @@ export class Monitoreo implements OnInit, OnDestroy {
           this.fpStatus.set('Conecte el ZK9500 por USB y vuelva a consultar el estado.');
           this.fpImageUrl.set(null);
         }
-      })
-    );
-
-    this.unsubscribeMw.push(
+      }),
       this.middlewareWs.on('fingerprint.capture.result', (msg) => {
         this.handleFingerprintResult(msg as MiddlewareFingerprintCaptureResult);
-      })
-    );
-
-    this.unsubscribeMw.push(
+      }),
       this.middlewareWs.on('fingerprint.identify.result', (msg) => {
         this.handleFingerprintResult(msg as MiddlewareFingerprintIdentifyResult);
-      })
-    );
-
-    this.unsubscribeMw.push(
+      }),
       this.middlewareWs.on('fingerprint.enroll.result', (msg) => {
         const data = msg as MiddlewareFingerprintEnrollResult;
         this.fpQuality.set(null);
@@ -274,10 +257,7 @@ export class Monitoreo implements OnInit, OnDestroy {
           ? `${data.registeredTemplateBase64.slice(0, 18)}…` : '(cifrado)');
         this.enrollmentProgress.set(data.success ? `${data.capturedSamples ?? 0}/3` : '—');
         this.finishOp(data.message || (data.success ? 'Enrolamiento completado.' : 'Enrolamiento fallido.'));
-      })
-    );
-
-    this.unsubscribeMw.push(
+      }),
       this.middlewareWs.on('fingerprint.enroll.progress', (msg) => {
         const data = msg as MiddlewareFingerprintEnrollProgress;
         this.enrollmentProgress.set(`${data.step}/${data.totalSteps}`);
@@ -285,19 +265,13 @@ export class Monitoreo implements OnInit, OnDestroy {
         this.operationLabel.set('Enrolando huella…');
         this.operationInProgress.set(true);
         this.enrollmentInProgress.set(true);
-      })
-    );
-
-    this.unsubscribeMw.push(
+      }),
       this.middlewareWs.on('error', (msg) => {
         const err = msg as { type: string; success: boolean; message: string };
         this.toastService.error(err.message || 'Error del middleware');
         this.addLog(`Error: ${err.message}`, 'error');
         this.finishOp(err.message || 'Error');
-      })
-    );
-
-    this.unsubscribeMw.push(
+      }),
       this.middlewareWs.on('health.check.result', () => {
         // silently handled
       })
@@ -313,9 +287,8 @@ export class Monitoreo implements OnInit, OnDestroy {
     this.fpQuality.set(data.quality);
     const size = 'templateSize' in data ? data.templateSize : 0;
     this.fpTemplateSize.set(size);
-    this.fpTemplatePreview.set(size > 0
-      ? (data.templateBase64 ? `${data.templateBase64.slice(0, 18)}…` : '(cifrado)')
-      : '—');
+    const preview = data.templateBase64 ? `${data.templateBase64.slice(0, 18)}…` : '(cifrado)';
+    this.fpTemplatePreview.set(size > 0 ? preview : '—');
 
     if (!data.success) {
       this.fpImageUrl.set(null);

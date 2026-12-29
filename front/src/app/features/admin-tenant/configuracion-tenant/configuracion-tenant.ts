@@ -226,7 +226,7 @@ export class ConfiguracionTenant {
   
   cambiarLogo(event: Event): void {
     const input = event.target as HTMLInputElement;
-    if (input.files && input.files[0]) {
+    if (input.files?.[0]) {
       const file = input.files[0];
       
       if (file.size > 2 * 1024 * 1024) {

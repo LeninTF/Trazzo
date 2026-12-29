@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ReportsService } from '../../../../api/services/reports.service';
 import { getMonthName } from '../../../../api/services/helpers';
 import type { MonthlyClosureWithDetails } from '../../../../api/types';
+import { logRejection } from '../../../../shared/log-rejection';
 
 @Component({
   selector: 'app-detalle-cierre',
@@ -68,7 +69,7 @@ export class DetalleCierre implements OnInit {
   }
 
   volver(): void {
-    this.router.navigate(['/tenant/cierres-mensuales']);
+    this.router.navigate(['/tenant/cierres-mensuales']).catch(logRejection);
   }
 
   retry(): void {

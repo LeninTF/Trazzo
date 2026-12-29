@@ -65,7 +65,7 @@ describe('Login', () => {
   };
 
   beforeEach(async () => {
-    routerSpy = jasmine.createSpyObj<Router>('Router', ['navigate']);
+    routerSpy = jasmine.createSpyObj<Router>('Router', { navigate: Promise.resolve(true) });
     toastSpy = jasmine.createSpyObj<ToastService>('ToastService', ['error', 'success']);
     roleSpy = jasmine.createSpyObj<RoleService>('RoleService', ['setUserInfo', 'switchRole', 'setAvailableRoles']);
 

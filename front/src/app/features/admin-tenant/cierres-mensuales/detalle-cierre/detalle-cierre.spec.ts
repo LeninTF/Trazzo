@@ -43,7 +43,7 @@ describe('DetalleCierre', () => {
     paramMap = new Map();
     if (idParam !== null) paramMap.set('id', idParam);
 
-    routerSpy = jasmine.createSpyObj<Router>('Router', ['navigate']);
+    routerSpy = jasmine.createSpyObj<Router>('Router', { navigate: Promise.resolve(true) });
     reportsSpy = jasmine.createSpyObj<ReportsService>('ReportsService', ['getFullReport']);
     reportsSpy.getFullReport.and.returnValue(of(mockReport));
 

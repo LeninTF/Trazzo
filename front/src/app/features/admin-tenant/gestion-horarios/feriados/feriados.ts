@@ -4,7 +4,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { firstValueFrom } from 'rxjs';
 import { ApiService } from '../../../../api/services/api.service';
 import { ToastService } from '../../../../services/toast.service';
-import type { NonWorkingDayProfile } from '../../../../api/types';
+import { logRejection } from '../../../../shared/log-rejection';
 
 interface Feriado {
   id: number;
@@ -33,7 +33,7 @@ export class FeriadosComponent implements OnInit {
   showNewForm = false;
   editingFeriadoId: number | null = null;
 
-  constructor(private fb: FormBuilder) {
+  constructor(private readonly fb: FormBuilder) {
     this.feriadoForm = this.fb.group({
       fecha: ['', [Validators.required]],
       nombre: ['', [Validators.required, Validators.minLength(3)]],
@@ -47,7 +47,7 @@ export class FeriadosComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.cargarFeriados();
+    this.cargarFeriados().catch(logRejection);
   }
 
   async cargarFeriados(): Promise<void> {

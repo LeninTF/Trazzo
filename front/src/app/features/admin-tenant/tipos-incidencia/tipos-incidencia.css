@@ -57,7 +57,7 @@
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
-  transition: all 200ms ease;
+  transition: box-shadow 200ms ease, transform 200ms ease, opacity 200ms ease;
   cursor: pointer;
 }
 .ti-btn-primary:hover {
@@ -76,7 +76,7 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 160ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 .ti-btn-outline:hover {
   background: var(--page-blue-soft);
@@ -187,7 +187,7 @@
 
 .ti-status--active {
   background: #d1fae5;
-  color: #059669;
+  color: #007854;
 }
 .ti-status--active .ti-status__dot {
   background: #059669;
@@ -195,7 +195,7 @@
 
 .ti-status--inactive {
   background: #fef2f2;
-  color: #ef4444;
+  color: #c93838;
 }
 .ti-status--inactive .ti-status__dot {
   background: #ef4444;
@@ -217,17 +217,17 @@
   border: none;
   font-size: 14px;
   cursor: pointer;
-  transition: all 160ms ease;
+  transition: background-color 160ms ease, color 160ms ease;
   flex-shrink: 0;
 }
 .ti-icon-btn--ghost { background: transparent; color: var(--page-muted); }
 .ti-icon-btn--ghost:hover { background: var(--page-blue-soft); color: var(--page-blue); }
-.ti-icon-btn--success { background: #d1fae5; color: #059669; }
-.ti-icon-btn--success:hover { background: #059669; color: #fff; }
-.ti-icon-btn--warning { background: #fef3c7; color: #d97706; }
-.ti-icon-btn--warning:hover { background: #d97706; color: #fff; }
-.ti-icon-btn--danger { background: #fef2f2; color: #ef4444; }
-.ti-icon-btn--danger:hover { background: #ef4444; color: #fff; }
+.ti-icon-btn--success { background: #d1fae5; color: #007854; }
+.ti-icon-btn--success:hover { background: #02845c; color: #fff; }
+.ti-icon-btn--warning { background: #fef3c7; color: #a15700; }
+.ti-icon-btn--warning:hover { background: #af5f01; color: #fff; }
+.ti-icon-btn--danger { background: #fef2f2; color: #c93838; }
+.ti-icon-btn--danger:hover { background: #d23b3b; color: #fff; }
 
 /* Toggle switch */
 .ti-toggle-wrap {
@@ -388,7 +388,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 160ms ease;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 .ti-modal-close:hover { background: #f1f5f9; color: var(--page-ink); }
 
@@ -411,8 +411,16 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 180ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 .ti-btn-ghost:hover { border-color: var(--page-blue); color: var(--page-blue); background: var(--page-blue-soft); }
 
 .ti-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ti-btn-primary,
+  .ti-modal-dialog {
+    animation: none;
+    transition: none;
+  }
+}

@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { ToastService } from '../../services/toast.service';
 import { ApiService } from '../../api/services/api.service';
 import { RoleService } from '../../services/role.service';
+import { logRejection } from '../../shared/log-rejection';
 
 type LoginField = {
   id: string;
@@ -86,7 +87,7 @@ export class Login {
       return;
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@][^\s@.]*\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       this.errorMessage.set('Por favor, ingrese un email válido');
       this.toastService.error(this.errorMessage());
@@ -107,15 +108,15 @@ export class Login {
         if (isMaster) {
           this.roleService.setAvailableRoles(['admin-saas']);
           this.roleService.switchRole('admin-saas');
-          this.router.navigate(['/saas/tenants']);
+          this.router.navigate(['/saas/tenants']).catch(logRejection);
         } else if (hasAdminTenant) {
           this.roleService.setAvailableRoles(['admin-tenant']);
           this.roleService.switchRole('admin-tenant');
-          this.router.navigate(['/tenant/dashboard']);
+          this.router.navigate(['/tenant/dashboard']).catch(logRejection);
         } else {
           this.roleService.setAvailableRoles(['usuario']);
           this.roleService.switchRole('usuario');
-          this.router.navigate(['/usuario/dashboard']);
+          this.router.navigate(['/usuario/dashboard']).catch(logRejection);
         }
         this.toastService.success(`Bienvenido(a), ${res.usuario.nombre}`);
       },

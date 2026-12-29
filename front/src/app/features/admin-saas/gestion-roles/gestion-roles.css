@@ -195,7 +195,7 @@
   color: #8b96ac;
   font-size: 0.7rem;
   cursor: pointer;
-  transition: all 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .roles-sidebar__item-btn:hover {
@@ -229,7 +229,7 @@
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 160ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 .roles-sidebar__add-btn:hover {
@@ -300,7 +300,7 @@
   gap: 0.35rem;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #059669;
+  color: #017e58;
   background: #ECFDF5;
   padding: 0.4rem 0.75rem;
   border-radius: 999px;
@@ -321,7 +321,7 @@
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 160ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease, opacity 160ms ease;
   border: none;
 }
 
@@ -435,7 +435,7 @@
   color: #94A3B8;
   font-size: 1.1rem;
   cursor: pointer;
-  transition: all 160ms ease;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
 .btn-toggle-all:hover {
@@ -648,7 +648,7 @@
   color: #94A3B8;
   font-size: 0.85rem;
   cursor: pointer;
-  transition: all 160ms ease;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
 .modal-card__close:hover {
@@ -771,5 +771,14 @@
 
   .roles-main__topbar-actions {
     justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-roles,
+  .roles-main__toast,
+  .modal-card {
+    animation: none;
+    transition: none;
   }
 }

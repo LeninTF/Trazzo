@@ -3,6 +3,7 @@ import { RouterLink, RouterLinkActive, Router, NavigationEnd } from '@angular/ro
 import { RoleService } from '../../services/role.service';
 import { AuthService } from '../../api/services/auth.service';
 import { filter, Subscription } from 'rxjs';
+import { logRejection } from '../../shared/log-rejection';
 
 @Component({
   selector: 'app-sidebar',
@@ -45,6 +46,6 @@ export class Sidebar implements OnDestroy {
   protected cerrarSesion(): void {
     this.authService.logout();
     this.roleService.clearSession();
-    this.router.navigateByUrl('/login');
+    this.router.navigateByUrl('/login').catch(logRejection);
   }
 }

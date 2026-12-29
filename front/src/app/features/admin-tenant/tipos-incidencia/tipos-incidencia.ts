@@ -4,6 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { ApiService } from '../../../api/services/api.service';
 import { ToastService } from '../../../services/toast.service';
 import type { IncidentTypeProfile } from '../../../api/types';
+import { logRejection } from '../../../shared/log-rejection';
 
 @Component({
   selector: 'app-tipos-incidencia',
@@ -25,7 +26,7 @@ export class TiposIncidencia implements OnInit {
   showCreateModal = false;
   editingId: number | null = null;
 
-  constructor(private fb: FormBuilder) {
+  constructor(private readonly fb: FormBuilder) {
     this.createForm = this.fb.group({
       nombre: ['', [Validators.required, Validators.maxLength(100)]],
       descripcion: [''],
@@ -38,7 +39,7 @@ export class TiposIncidencia implements OnInit {
   }
 
   ngOnInit(): void {
-    this.cargarTipos();
+    this.cargarTipos().catch(logRejection);
   }
 
   async cargarTipos(): Promise<void> {

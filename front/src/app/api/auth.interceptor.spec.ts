@@ -10,7 +10,7 @@ describe('authInterceptor', () => {
 
   beforeEach(() => {
     localStorage.clear();
-    router = jasmine.createSpyObj('Router', ['navigate']);
+    router = jasmine.createSpyObj('Router', { navigate: Promise.resolve(true) });
     TestBed.configureTestingModule({
       providers: [
         { provide: Router, useValue: router },

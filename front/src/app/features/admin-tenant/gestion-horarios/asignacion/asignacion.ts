@@ -1,10 +1,10 @@
 import { Component, computed, signal, inject, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { ApiService } from '../../../../api/services/api.service';
 import { ToastService } from '../../../../services/toast.service';
 import type { TenantUserProfile } from '../../../../api/types';
+import { logRejection } from '../../../../shared/log-rejection';
 
 interface Asignacion {
   id: number;
@@ -57,7 +57,7 @@ export class AsignacionComponent implements OnInit {
 
   asignacionForm: FormGroup;
 
-  constructor(private fb: FormBuilder) {
+  constructor(private readonly fb: FormBuilder) {
     this.asignacionForm = this.fb.group({
       trabajadorId: ['', [Validators.required]],
       area: ['', [Validators.required]],
@@ -67,7 +67,7 @@ export class AsignacionComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.cargarDatos();
+    this.cargarDatos().catch(logRejection);
   }
 
   async cargarDatos(): Promise<void> {

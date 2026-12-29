@@ -4,6 +4,7 @@ import { RoleService, Role } from '../../services/role.service';
 import { NotificationService, Notification } from '../../services/notification.service';
 import { ModalService } from '../../services/modal.service';
 import { NotificationsModal } from '../notifications-modal/notifications-modal';
+import { logRejection } from '../../shared/log-rejection';
 
 const ROLE_DASHBOARD: Record<Role, string> = {
   'admin-tenant': '/tenant/dashboard',
@@ -53,12 +54,12 @@ export class Header {
 
   protected irANotificacion(notif: Notification): void {
     this.notificationService.marcarComoLeida(notif.id);
-    this.router.navigateByUrl(notif.route);
+    this.router.navigateByUrl(notif.route).catch(logRejection);
   }
 
   protected switchRoleAndNavigate(role: Role): void {
     this.roleService.switchRole(role);
-    this.router.navigateByUrl(ROLE_DASHBOARD[role]);
+    this.router.navigateByUrl(ROLE_DASHBOARD[role]).catch(logRejection);
   }
 
   protected onUserChipEnter(event: Event): void {

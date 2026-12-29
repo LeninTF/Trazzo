@@ -8,6 +8,7 @@ import { ExportService } from '../../../services/export.service';
 import { ReportsService } from '../../../api/services/reports.service';
 import { getMonthName } from '../../../api/services/helpers';
 import type { MonthlyClosure } from '../../../api/types';
+import { logRejection } from '../../../shared/log-rejection';
 
 @Component({
   selector: 'app-cierres-mensuales',
@@ -135,7 +136,7 @@ export class CierresMensuales implements OnInit {
   }
 
   verDetalle(id: string): void {
-    this.router.navigate(['/tenant/cierres-mensuales', id]);
+    this.router.navigate(['/tenant/cierres-mensuales', id]).catch(logRejection);
   }
 
   exportarCSV(): void {

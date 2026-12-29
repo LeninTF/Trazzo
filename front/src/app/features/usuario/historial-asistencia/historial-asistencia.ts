@@ -50,7 +50,7 @@ export class HistorialAsistencia implements OnInit {
     const meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Setiembre','Octubre','Noviembre','Diciembre'];
     const partes = this.mesActual.split(' ');
     const mesIdx = meses.indexOf(partes[0]);
-    const anio = parseInt(partes[1], 10);
+    const anio = Number.parseInt(partes[1], 10);
     let nuevoMes = mesIdx + delta;
     let nuevoAnio = anio;
     if (nuevoMes < 0) { nuevoMes = 11; nuevoAnio--; }
@@ -121,7 +121,7 @@ export class HistorialAsistencia implements OnInit {
     const hoy = new Date();
     const sufijo = `${hoy.getFullYear()}${String(hoy.getMonth() + 1).padStart(2, '0')}${String(hoy.getDate()).padStart(2, '0')}`;
 
-    const esc = (v: string) => `"${(v ?? '').replace(/"/g, '""')}"`;
+    const esc = (v: string) => `"${(v ?? '').replaceAll('"', '""')}"`;
     const lineas: string[] = [
       `"Reporte de Asistencia - ${this.mesActual}"`,
       '',

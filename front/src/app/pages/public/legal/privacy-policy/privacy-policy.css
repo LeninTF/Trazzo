@@ -437,3 +437,10 @@
 		transition-duration: 0ms !important;
 	}
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-navbar .nav-link {
+    animation: none;
+    transition: none;
+  }
+}

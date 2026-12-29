@@ -4,6 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { PerfilBase, DatosPersonales } from '../../../shared/perfil/perfil-base';
 import { ApiService } from '../../../api/services/api.service';
 import { RoleService } from '../../../services/role.service';
+import { logRejection } from '../../../shared/log-rejection';
 
 @Component({
   selector: 'app-perfil',
@@ -25,13 +26,13 @@ export class Perfil extends PerfilBase implements OnInit {
     effect(() => {
       this.roleService.role();
       if (this.loaded) {
-        this.cargarUsuario();
+        this.cargarUsuario().catch(logRejection);
       }
     });
   }
 
   ngOnInit(): void {
-    this.cargarUsuario();
+    this.cargarUsuario().catch(logRejection);
   }
 
   async cargarUsuario(): Promise<void> {
@@ -65,7 +66,7 @@ export class Perfil extends PerfilBase implements OnInit {
       this.mensajeError = 'Nombres y apellidos son obligatorios.';
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.usuarioEdit.email)) {
+    if (!/^[^\s@]+@[^\s@][^\s@.]*\.[^\s@]+$/.test(this.usuarioEdit.email)) {
       this.mensajeError = 'Correo electrónico inválido.';
       return;
     }

@@ -5,6 +5,7 @@ import { PerfilBase, DatosPersonales } from '../../../shared/perfil/perfil-base'
 import { ApiService } from '../../../api/services/api.service';
 import { ToastService } from '../../../services/toast.service';
 import { RoleService } from '../../../services/role.service';
+import { logRejection } from '../../../shared/log-rejection';
 
 @Component({
   selector: 'app-perfil',
@@ -28,13 +29,13 @@ export class Perfil extends PerfilBase implements OnInit {
     effect(() => {
       this.roleService.role();
       if (this.loaded) {
-        this.cargarUsuario();
+        this.cargarUsuario().catch(logRejection);
       }
     });
   }
 
   ngOnInit(): void {
-    this.cargarUsuario();
+    this.cargarUsuario().catch(logRejection);
   }
 
   async cargarUsuario(): Promise<void> {
@@ -74,7 +75,7 @@ export class Perfil extends PerfilBase implements OnInit {
       const b64 = await new Promise<string>((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result as string);
-        reader.onerror = () => reject();
+        reader.onerror = () => reject(reader.error ?? new Error('No se pudo leer la imagen.'));
         reader.readAsDataURL(this.selectedFile!);
       });
       const target = this.editando ? this.usuarioEdit : this.usuario;
@@ -94,7 +95,7 @@ export class Perfil extends PerfilBase implements OnInit {
       this.mensajeError = 'Nombres y apellidos son obligatorios.';
       return;
     }
-    if (!this.usuarioEdit.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+    if (!/^[^\s@]+@[^\s@][^\s@.]*\.[^\s@]+$/.test(this.usuarioEdit.email)) {
       this.mensajeError = 'Correo electrónico inválido.';
       return;
     }

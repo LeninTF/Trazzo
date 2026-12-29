@@ -72,9 +72,9 @@
 	position: relative;
 }
 
-.metric--green .metric__icon { background: #ecfdf5; color: #059669; }
-.metric--red .metric__icon { background: #fef2f2; color: #dc2626; }
-.metric--orange .metric__icon { background: #fffbeb; color: #d97706; }
+.metric--green .metric__icon { background: #ecfdf5; color: #017e58; }
+.metric--red .metric__icon { background: #fef2f2; color: #d32424; }
+.metric--orange .metric__icon { background: #fffbeb; color: #a85b00; }
 .metric--blue .metric__icon { background: #eff6ff; color: #1e40af; }
 
 .metric__body {
@@ -391,13 +391,13 @@
 	flex-shrink: 0;
 }
 
-.badge--green { background: #ecfdf5; color: #059669; }
+.badge--green { background: #ecfdf5; color: #017e58; }
 .badge--green .badge__dot { background: #059669; }
 
 .badge--yellow { background: #fffbeb; color: #b45309; }
 .badge--yellow .badge__dot { background: #d97706; }
 
-.badge--red { background: #fef2f2; color: #dc2626; }
+.badge--red { background: #fef2f2; color: #d32424; }
 .badge--red .badge__dot { background: #dc2626; }
 
 /* ── Pagination ── */

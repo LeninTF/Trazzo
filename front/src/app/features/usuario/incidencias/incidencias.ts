@@ -6,6 +6,7 @@ import type { IncidentProfile } from '../../../api/types';
 import { ToastService } from '../../../services/toast.service';
 import { validateFile, formatFileSize, FileValidationResult } from '../../../shared/storage/file-validator';
 import { downloadWithAuth } from '../../../shared/storage/download';
+import { logRejection } from '../../../shared/log-rejection';
 
 interface Incidencia {
   id: string;
@@ -74,7 +75,7 @@ export class Incidencias implements OnInit {
   filterEstado = signal<EstadoFilter>('Todos');
 
   tiposDisponibles: string[] = [];
-  private tipoNameToId = new Map<string, number>();
+  private readonly tipoNameToId = new Map<string, number>();
 
   nuevaIncidencia = {
     tipo: '',
@@ -87,7 +88,7 @@ export class Incidencias implements OnInit {
   incidencias = signal<Incidencia[]>([]);
 
   ngOnInit(): void {
-    this.cargarDatos();
+    this.cargarDatos().catch(logRejection);
   }
 
   async cargarDatos(): Promise<void> {
@@ -213,6 +214,7 @@ export class Incidencias implements OnInit {
       this.cerrarModalCrear();
       this.toast.success('Incidencia registrada correctamente.');
     } catch (err) {
+      logRejection(err);
       this.error.set('Error al crear la incidencia.');
       this.toast.error('Error al crear la incidencia.');
     } finally {

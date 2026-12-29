@@ -184,7 +184,7 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
   border: none;
 }
 
@@ -271,13 +271,13 @@
 
 .perfil-toast--success {
   background: #ECFDF5;
-  color: #059669;
+  color: #017e58;
   border: 1px solid #A7F3D0;
 }
 
 .perfil-toast--error {
   background: #FEF2F2;
-  color: #DC2626;
+  color: #d32424;
   border: 1px solid #FECACA;
 }
 
@@ -308,5 +308,12 @@
   header {
     flex-direction: column;
     align-items: stretch !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perfil-toast {
+    animation: none;
+    transition: none;
   }
 }

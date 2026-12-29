@@ -96,7 +96,7 @@
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, width 0.15s, height 0.15s, padding 0.15s, border-radius 0.15s, font-size 0.15s;
   background: transparent;
   color: var(--text-dark);
 }
@@ -519,5 +519,12 @@
   }
   .cal-body {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cal-btn {
+    animation: none;
+    transition: none;
   }
 }

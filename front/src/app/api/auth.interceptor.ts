@@ -3,6 +3,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, catchError, throwError } from 'rxjs';
+import { logRejection } from '../shared/log-rejection';
 
 const PUBLIC_ENDPOINTS = ['/auth/login', '/security/public-key'];
 
@@ -37,7 +38,7 @@ export function authInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn):
     catchError((err) => {
       if (err instanceof HttpErrorResponse && err.status === 401) {
         localStorage.removeItem('trazzo_token');
-        router.navigate(['/login']);
+        router.navigate(['/login']).catch(logRejection);
       }
       return throwError(() => err);
     }),
