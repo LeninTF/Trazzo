@@ -57,7 +57,7 @@ if (-not (Test-IsAdministrator)) {
 function Stop-AgentService {
     $svc = Get-Service -Name $ServiceName -ErrorAction SilentlyContinue
     if ($svc -and $svc.Status -eq "Running") {
-        Write-Host "Deteniendo el servicio $ServiceName..."
+        Write-Output "Deteniendo el servicio $ServiceName..."
         Stop-Service -Name $ServiceName -Force
         $svc.WaitForStatus("Stopped", (New-TimeSpan -Seconds 15))
     }
@@ -66,7 +66,7 @@ function Stop-AgentService {
 function Remove-AgentService {
     $svc = Get-Service -Name $ServiceName -ErrorAction SilentlyContinue
     if ($svc) {
-        Write-Host "Eliminando el servicio $ServiceName..."
+        Write-Output "Eliminando el servicio $ServiceName..."
         & sc.exe delete $ServiceName | Out-Null
         Start-Sleep -Seconds 1
     }

@@ -660,7 +660,7 @@ public sealed class ZKTecoScannerService(
 
     private async Task<bool> TryEnterOperationAsync()
     {
-        if (!await _operationLock.WaitAsync(0))
+        if (!await _operationLock.WaitAsync(0, CancellationToken.None))
         {
             logger.LogWarning("Captura bloqueada: ya hay una sesión activa.");
             return false;
@@ -789,7 +789,7 @@ public sealed class ZKTecoScannerService(
         try
         {
             await DrainResidualReadingsAsync();
-            await Task.Delay(_postCaptureCooldownMilliseconds);
+            await Task.Delay(_postCaptureCooldownMilliseconds, CancellationToken.None);
 
             lock (_operationStateLock)
             {
@@ -817,7 +817,7 @@ public sealed class ZKTecoScannerService(
         // Use a bounded wait: a prior capture that timed out may still hold _sdkLock while
         // the native SDK call runs to completion.  Give it up to 3 s; if it still holds
         // the lock by then, skip the drain rather than blocking indefinitely.
-        if (!await _sdkLock.WaitAsync(TimeSpan.FromSeconds(3)))
+        if (!await _sdkLock.WaitAsync(TimeSpan.FromSeconds(3), CancellationToken.None))
         {
             logger.LogWarning(
                 "Drenado post-captura omitido: el lock del SDK sigue retenido por una llamada nativa que excedió el timeout de captura.");
@@ -847,14 +847,15 @@ public sealed class ZKTecoScannerService(
                 Array.Clear(drainTemplateBuffer);
                 int templateSize = drainTemplateBuffer.Length;
                 int captureResult = await Task.Run(
-                    () => sdk.AcquireFingerprint(_deviceHandle, drainImageBuffer, drainTemplateBuffer, ref templateSize));
+                    () => sdk.AcquireFingerprint(_deviceHandle, drainImageBuffer, drainTemplateBuffer, ref templateSize),
+                    CancellationToken.None);
 
                 if (captureResult == 0 && templateSize > 0)
                 {
                     logger.LogInformation("Lectura residual ignorada durante drenaje.");
                 }
 
-                await Task.Delay(TimeSpan.FromMilliseconds(Math.Min(_capturePollingIntervalMilliseconds, 100)));
+                await Task.Delay(TimeSpan.FromMilliseconds(Math.Min(_capturePollingIntervalMilliseconds, 100)), CancellationToken.None);
             }
         }
         catch (Exception ex)
@@ -937,7 +938,7 @@ public sealed class ZKTecoScannerService(
 
     public async ValueTask DisposeAsync()
     {
-        await _sdkLock.WaitAsync();
+        await _sdkLock.WaitAsync(CancellationToken.None);
 
         try
         {

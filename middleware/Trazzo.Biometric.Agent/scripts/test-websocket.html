@@ -271,7 +271,7 @@
       background: #0f172a;
       color: #94d5b2;
       white-space: pre-wrap;
-      word-break: break-word;
+      overflow-wrap: anywhere;
       margin: 0;
       font-size: 12px;
       line-height: 1.6;
@@ -578,11 +578,11 @@
   function redact(value) {
     if (Array.isArray(value)) return value.map(redact);
     if (!value || typeof value !== "object") return value;
-    const LONG_KEYS = ["templateBase64", "registeredTemplateBase64", "fingerprintImageBase64",
-                       "fingerprintImageDataUrl", "encryptedTemplateBase64", "encryptedAesKeyBase64"];
+    const LONG_KEYS = new Set(["templateBase64", "registeredTemplateBase64", "fingerprintImageBase64",
+                       "fingerprintImageDataUrl", "encryptedTemplateBase64", "encryptedAesKeyBase64"]);
     const out = {};
     for (const [k, v] of Object.entries(value)) {
-      out[k] = LONG_KEYS.includes(k) && typeof v === "string" && v.length > 20
+      out[k] = LONG_KEYS.has(k) && typeof v === "string" && v.length > 20
         ? `${v.slice(0, 20)}…`
         : redact(v);
     }
@@ -592,6 +592,29 @@
   function finishOp(message) {
     document.getElementById("fpStatus").textContent = message;
     setTimeout(() => setOperation("Inactivo", false, false), 800);
+  }
+
+  function showFingerprintResult(payload) {
+    showQuality(payload.quality);
+    showTemplate(payload);
+
+    if (!payload.success) {
+      clearFp("Captura fallida");
+    } else if (payload.fingerprintImageBase64) {
+      const img = document.getElementById("fpImage");
+      img.src = `data:image/png;base64,${encodeURIComponent(payload.fingerprintImageBase64)}`;
+      img.style.display = "block";
+      document.getElementById("fpEmpty").style.display = "none";
+    } else {
+      clearFp("Imagen desactivada");
+    }
+
+    if (payload.type === "fingerprint.enroll.result") {
+      document.getElementById("enrollmentProgress").textContent =
+        payload.success ? `${payload.capturedSamples ?? 0}/3` : "—";
+    }
+
+    finishOp(payload.message || (payload.success ? "Operación completada." : "Operación fallida."));
   }
 
   // ── Manejo de mensajes entrantes ──────────────────────────────────────────────
@@ -622,26 +645,7 @@
     }
 
     if (["fingerprint.capture.result", "fingerprint.identify.result", "fingerprint.enroll.result"].includes(payload.type)) {
-      showQuality(payload.quality);
-      showTemplate(payload);
-
-      if (!payload.success) {
-        clearFp("Captura fallida");
-      } else if (payload.fingerprintImageDataUrl) {
-        const img = document.getElementById("fpImage");
-        img.src = payload.fingerprintImageDataUrl;
-        img.style.display = "block";
-        document.getElementById("fpEmpty").style.display = "none";
-      } else {
-        clearFp("Imagen desactivada");
-      }
-
-      if (payload.type === "fingerprint.enroll.result") {
-        document.getElementById("enrollmentProgress").textContent =
-          payload.success ? `${payload.capturedSamples ?? 0}/3` : "—";
-      }
-
-      finishOp(payload.message || (payload.success ? "Operación completada." : "Operación fallida."));
+      showFingerprintResult(payload);
     }
   }
 

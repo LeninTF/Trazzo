@@ -102,7 +102,7 @@ El flujo en CI (`.github/workflows/middleware-ci.yml`) es:
 **Parámetros clave de SonarCloud:**
 ```
 /d:sonar.cs.cobertura.reportsPaths="TestResults\*\coverage.cobertura.xml"
-/d:sonar.coverage.exclusions="**/ZKTeco/ZKTecoNativeSdk.cs,**/Program.cs,**/Properties/**"
+/d:sonar.coverage.exclusions="**/ZKTeco/ZKTecoNativeSdk.cs,**/Program.cs,**/Properties/**,**/*.ps1"
 /d:sonar.exclusions="**/Native/**,**/bin/**,**/obj/**,**/tmp-agent-test/**"
 ```
 

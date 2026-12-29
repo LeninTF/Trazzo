@@ -84,6 +84,8 @@ jobs:
           $hasToken = '${{ secrets.SONAR_TOKEN }}' -ne ''
           "has_token=$hasToken" | Out-File -Append $env:GITHUB_OUTPUT
 
+      # Cobertura: **/*.ps1 se excluye porque Coverlet solo instrumenta ensamblados .NET y Sonar
+      # contaba esos scripts como 0 %. Siguen analizándose por bugs, seguridad y mantenibilidad.
       - name: Iniciar análisis de SonarCloud — Push
         if: github.event_name == 'push' && steps.sonar_check.outputs.has_token == 'True'
         env:
@@ -97,7 +99,7 @@ jobs:
             /d:sonar.token="${{ secrets.SONAR_TOKEN }}" `
             /d:sonar.qualitygate.wait=false `
             /d:sonar.cs.cobertura.reportsPaths="TestResults\*\coverage.cobertura.xml" `
-            /d:sonar.coverage.exclusions="**/ZKTeco/ZKTecoNativeSdk.cs,**/Program.cs,**/Properties/**" `
+            /d:sonar.coverage.exclusions="**/ZKTeco/ZKTecoNativeSdk.cs,**/Program.cs,**/Properties/**,**/*.ps1" `
             /d:sonar.exclusions="**/Native/**,**/bin/**,**/obj/**,**/tmp-agent-test/**"
 
       - name: Iniciar análisis de SonarCloud — PR
@@ -116,7 +118,7 @@ jobs:
             /d:sonar.token="${{ secrets.SONAR_TOKEN }}" `
             /d:sonar.qualitygate.wait=false `
             /d:sonar.cs.cobertura.reportsPaths="TestResults\*\coverage.cobertura.xml" `
-            /d:sonar.coverage.exclusions="**/ZKTeco/ZKTecoNativeSdk.cs,**/Program.cs,**/Properties/**" `
+            /d:sonar.coverage.exclusions="**/ZKTeco/ZKTecoNativeSdk.cs,**/Program.cs,**/Properties/**,**/*.ps1" `
             /d:sonar.exclusions="**/Native/**,**/bin/**,**/obj/**,**/tmp-agent-test/**" `
             /d:sonar.pullrequest.key="$env:PR_NUMBER" `
             /d:sonar.pullrequest.branch="$env:PR_HEAD_REF" `
