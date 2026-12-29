@@ -16,7 +16,7 @@ public sealed class HybridCryptographyService : ICryptographyService, IDisposabl
     private readonly string _cacheFilePath;
     private readonly TimeSpan _refreshInterval;
     private RSA? _rsaPublicKey;
-    private readonly object _keyLock = new();
+    private readonly Lock _keyLock = new();
     private Timer? _refreshTimer;
     private volatile bool _disposed;
 

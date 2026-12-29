@@ -122,7 +122,7 @@ public sealed class ZKTecoNativeSdk : IZKTecoNativeSdk
             throw new InvalidOperationException($"El método {methodName} del SDK ZKTeco devolvió null.");
         }
 
-        return result is T typed ? typed : (T)Convert.ChangeType(result, typeof(T))!;
+        return result is T typed ? typed : (T)Convert.ChangeType(result, typeof(T));
     }
 
     private object? Invoke(string methodName, object?[] args)
