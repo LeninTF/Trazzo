@@ -8,6 +8,8 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.web.client.RestClient;
 
 import java.time.LocalDate;
@@ -20,35 +22,18 @@ class ResendAttendanceNotificationAdapterTest {
         field.set(adapter, restClient);
     }
 
-    @Test
-    void notifyTardanza_shouldSkipWhenApiKeyIsBlank() throws Exception {
-        var adapter = new ResendAttendanceNotificationAdapter("", "from@test.com");
+    @ParameterizedTest
+    @CsvSource(nullValues = "null", value = {
+            "'', to@test.com",
+            "null, to@test.com",
+            "re_key_xxx, null"
+    })
+    void notifyTardanza_shouldSkipWhenApiKeyOrRecipientIsMissing(String apiKey, String toEmail) throws Exception {
+        var adapter = new ResendAttendanceNotificationAdapter(apiKey, "from@test.com");
         RestClient restClient = mock(RestClient.class);
         injectRestClient(adapter, restClient);
 
-        adapter.notifyTardanza("to@test.com", "Juan Perez", 15, LocalDate.of(2025, 1, 15));
-
-        verifyNoInteractions(restClient);
-    }
-
-    @Test
-    void notifyTardanza_shouldSkipWhenApiKeyIsNull() throws Exception {
-        var adapter = new ResendAttendanceNotificationAdapter(null, "from@test.com");
-        RestClient restClient = mock(RestClient.class);
-        injectRestClient(adapter, restClient);
-
-        adapter.notifyTardanza("to@test.com", "Juan Perez", 15, LocalDate.of(2025, 1, 15));
-
-        verifyNoInteractions(restClient);
-    }
-
-    @Test
-    void notifyTardanza_shouldSkipWhenToEmailIsNull() throws Exception {
-        var adapter = new ResendAttendanceNotificationAdapter("re_key_xxx", "from@test.com");
-        RestClient restClient = mock(RestClient.class);
-        injectRestClient(adapter, restClient);
-
-        adapter.notifyTardanza(null, "Juan Perez", 15, LocalDate.of(2025, 1, 15));
+        adapter.notifyTardanza(toEmail, "Juan Perez", 15, LocalDate.of(2025, 1, 15));
 
         verifyNoInteractions(restClient);
     }
