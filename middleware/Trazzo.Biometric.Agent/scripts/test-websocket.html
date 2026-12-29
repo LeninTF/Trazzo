@@ -600,9 +600,9 @@
 
     if (!payload.success) {
       clearFp("Captura fallida");
-    } else if (payload.fingerprintImageDataUrl) {
+    } else if (payload.fingerprintImageBase64) {
       const img = document.getElementById("fpImage");
-      img.src = payload.fingerprintImageDataUrl;
+      img.src = `data:image/png;base64,${encodeURIComponent(payload.fingerprintImageBase64)}`;
       img.style.display = "block";
       document.getElementById("fpEmpty").style.display = "none";
     } else {
