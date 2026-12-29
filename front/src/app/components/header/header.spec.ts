@@ -94,7 +94,7 @@ describe('Header', () => {
 
   describe('irANotificacion', () => {
     it('should mark as read and navigate to notification route', () => {
-      const navigateSpy = spyOn(router, 'navigateByUrl');
+      const navigateSpy = spyOn(router, 'navigateByUrl').and.resolveTo(true);
       const marcarSpy = spyOn(notificationService, 'marcarComoLeida');
       const notif = { id: 'notif-1', route: '/tenant/configuracion-tenant' } as any;
 
@@ -107,7 +107,7 @@ describe('Header', () => {
 
   describe('switchRoleAndNavigate', () => {
     it('should switch to admin-saas and navigate to tenants', () => {
-      const navigateSpy = spyOn(router, 'navigateByUrl');
+      const navigateSpy = spyOn(router, 'navigateByUrl').and.resolveTo(true);
       const switchSpy = spyOn(roleService, 'switchRole');
 
       component['switchRoleAndNavigate']('admin-saas');
@@ -117,7 +117,7 @@ describe('Header', () => {
     });
 
     it('should switch to admin-tenant and navigate to dashboard', () => {
-      const navigateSpy = spyOn(router, 'navigateByUrl');
+      const navigateSpy = spyOn(router, 'navigateByUrl').and.resolveTo(true);
       const switchSpy = spyOn(roleService, 'switchRole');
 
       component['switchRoleAndNavigate']('admin-tenant');
@@ -127,7 +127,7 @@ describe('Header', () => {
     });
 
     it('should switch to usuario and navigate to dashboard', () => {
-      const navigateSpy = spyOn(router, 'navigateByUrl');
+      const navigateSpy = spyOn(router, 'navigateByUrl').and.resolveTo(true);
       const switchSpy = spyOn(roleService, 'switchRole');
 
       component['switchRoleAndNavigate']('usuario');

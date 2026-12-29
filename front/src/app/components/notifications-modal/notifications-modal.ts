@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { NotificationService, Notification } from '../../services/notification.service';
 import { ModalService } from '../../services/modal.service';
+import { logRejection } from '../../shared/log-rejection';
 
 type Filtro = 'todas' | 'no-leidas' | 'leidas';
 
@@ -40,7 +41,7 @@ export class NotificationsModal {
 
   protected irANotificacion(notif: Notification): void {
     this.notificationService.marcarComoLeida(notif.id);
-    this.router.navigateByUrl(notif.route);
+    this.router.navigateByUrl(notif.route).catch(logRejection);
     this.modalService.hide('notificationsModal');
   }
 

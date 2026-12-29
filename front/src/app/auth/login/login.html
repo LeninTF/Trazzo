@@ -102,7 +102,7 @@
             <!-- Botón de envío -->
             <button type="submit" class="btn btn-primary btn-lg login-submit w-100" [disabled]="isLoading()">
               @if (isLoading()) {
-                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
                 <span>Iniciando sesión...</span>
               } @else {
                 <span>{{ submitLabel }}</span>

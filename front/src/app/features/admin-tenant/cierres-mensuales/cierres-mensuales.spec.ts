@@ -24,7 +24,7 @@ describe('CierresMensuales', () => {
   ];
 
   beforeEach(async () => {
-    routerSpy = jasmine.createSpyObj<Router>('Router', ['navigate']);
+    routerSpy = jasmine.createSpyObj<Router>('Router', { navigate: Promise.resolve(true) });
     toastSpy = jasmine.createSpyObj<ToastService>('ToastService', ['info', 'error', 'success']);
     exportSpy = jasmine.createSpyObj<ExportService>('ExportService', ['exportCSV']);
     reportsSpy = jasmine.createSpyObj<ReportsService>('ReportsService', ['listClosures', 'createClosure']);

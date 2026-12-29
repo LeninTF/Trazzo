@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { CanActivateFn, Router, type UrlTree } from '@angular/router';
+import { CanActivateFn, Router } from '@angular/router';
 import { RoleService, Role } from '../services/role.service';
 
 const ROLE_PREFIX: Record<Role, string> = {

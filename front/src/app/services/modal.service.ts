@@ -6,7 +6,7 @@ import { Injectable } from '@angular/core';
 export class ModalService {
   private openModalId: string | null = null;
   private originalParent: HTMLElement | null = null;
-  private escapeHandler = (e: KeyboardEvent) => {
+  private readonly escapeHandler = (e: KeyboardEvent) => {
     if (e.key === 'Escape' && this.openModalId) {
       this.hide(this.openModalId);
     }
@@ -26,13 +26,13 @@ export class ModalService {
     el.style.display = 'block';
     document.body.classList.add('modal-open');
 
-    void el.offsetHeight;
+    el.getBoundingClientRect(); // fuerza el reflow para que la transición arranque
     el.classList.add('show');
 
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop fade';
     document.body.appendChild(backdrop);
-    void backdrop.offsetHeight;
+    backdrop.getBoundingClientRect();
     backdrop.classList.add('show');
 
     backdrop.addEventListener('click', () => this.hide(modalId));
@@ -43,7 +43,7 @@ export class ModalService {
 
   hide(modalId: string): void {
     const el = document.getElementById(modalId);
-    if (!el || !el.classList.contains('show')) return;
+    if (!el?.classList.contains('show')) return;
 
     el.classList.remove('show');
     const backdrop = document.querySelector('.modal-backdrop.show') as HTMLElement;

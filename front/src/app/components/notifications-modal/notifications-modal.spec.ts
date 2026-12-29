@@ -66,7 +66,7 @@ describe('NotificationsModal', () => {
 
   describe('irANotificacion', () => {
     it('should mark notification as read, navigate, and hide modal', () => {
-      const routerSpy = spyOn(cmp().router, 'navigateByUrl');
+      const routerSpy = spyOn(cmp().router, 'navigateByUrl').and.resolveTo(true);
       const notif = notificationService.notificaciones()[0];
       cmp().irANotificacion(notif);
       expect(notificationService.notificaciones().find((n: any) => n.id === notif.id)!.leida).toBeTrue();

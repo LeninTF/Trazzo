@@ -26,7 +26,7 @@ export class ExportService {
   }
 
   escCSV(value: string): string {
-    return `"${(value ?? '').replace(/"/g, '""')}"`;
+    return `"${(value ?? '').replaceAll('"', '""')}"`;
   }
 
   dateSuffix(): string {
