@@ -19,10 +19,8 @@ import trazzo.back.corehr.application.port.out.UserScheduleRepositoryPort;
 import trazzo.back.corehr.domain.model.AttendanceState;
 import trazzo.back.corehr.domain.model.attendance.BiometricIdentifyResult;
 import trazzo.back.corehr.domain.model.attendance.Device;
-import trazzo.back.corehr.domain.model.attendance.UserBiometria;
 import trazzo.back.corehr.domain.model.schedule.UserSchedule;
 
-import java.security.PrivateKey;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -59,45 +57,6 @@ class MarkAttendanceUseCaseTest {
         ReflectionTestUtils.setField(useCase, "matchThreshold", 40);
     }
 
-    private void stubDecryptAndIdentify(Long tenantUserId) throws Exception {
-        var privateKey = mock(PrivateKey.class);
-        when(cryptoKeyProvider.getPrivateKey()).thenReturn(privateKey);
-
-        javax.crypto.Cipher rsaCipher = javax.crypto.Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding");
-        rsaCipher.init(javax.crypto.Cipher.ENCRYPT_MODE, privateKey);
-        java.security.KeyPairGenerator kpg = java.security.KeyPairGenerator.getInstance("RSA");
-        kpg.initialize(2048);
-        var pair = kpg.generateKeyPair();
-        var pubKey = pair.getPublic();
-        var privKey = pair.getPrivate();
-        when(cryptoKeyProvider.getPrivateKey()).thenReturn(privKey);
-
-        javax.crypto.SecretKey aesKey = javax.crypto.KeyGenerator.getInstance("AES").generateKey();
-        javax.crypto.Cipher aesEnc = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding");
-        byte[] iv = new byte[12];
-        new java.security.SecureRandom().nextBytes(iv);
-        aesEnc.init(javax.crypto.Cipher.ENCRYPT_MODE, aesKey, new javax.crypto.spec.GCMParameterSpec(128, iv));
-        aesEnc.updateAAD("biometric-identify".getBytes());
-        byte[] templateBytes = "fake-biometric-template".getBytes();
-        byte[] encryptedTemplate = aesEnc.doFinal(templateBytes);
-        byte[] encTag = java.util.Arrays.copyOfRange(encryptedTemplate, encryptedTemplate.length - 16, encryptedTemplate.length);
-        byte[] encBody = java.util.Arrays.copyOfRange(encryptedTemplate, 0, encryptedTemplate.length - 16);
-
-        javax.crypto.Cipher rsaEnc = javax.crypto.Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding");
-        rsaEnc.init(javax.crypto.Cipher.ENCRYPT_MODE, pubKey);
-        byte[] encryptedAesKey = rsaEnc.doFinal(aesKey.getEncoded());
-
-        String encTemplateB64 = java.util.Base64.getEncoder().encodeToString(encBody);
-        String encAesKeyB64 = java.util.Base64.getEncoder().encodeToString(encryptedAesKey);
-        String ivB64 = java.util.Base64.getEncoder().encodeToString(iv);
-        String tagB64 = java.util.Base64.getEncoder().encodeToString(encTag);
-
-        when(biometriaRepository.findAll(isNull(), isNull(), eq(true), eq(0), eq(10000)))
-                .thenReturn(List.of());
-        when(biometricMatching.identify(any(byte[].class), anyList(), eq(40)))
-                .thenReturn(Optional.of(BiometricIdentifyResult.match(tenantUserId, 85)));
-    }
-
     private MarkAttendanceCommand buildCommand(String deviceCode) {
         return new MarkAttendanceCommand(
                 java.util.Base64.getEncoder().encodeToString("template".getBytes()),
@@ -112,18 +71,10 @@ class MarkAttendanceUseCaseTest {
     @Test
     void mark_shouldReturnCheckIn_whenFirstMarking() throws Exception {
         var capturedAt = LocalDateTime.of(2025, 7, 15, 9, 0);
-        var command = new MarkAttendanceCommand(
-                java.util.Base64.getEncoder().encodeToString("tpl".getBytes()),
-                java.util.Base64.getEncoder().encodeToString("key".getBytes()),
-                java.util.Base64.getEncoder().encodeToString("iv".getBytes()),
-                java.util.Base64.getEncoder().encodeToString("tag".getBytes()),
-                capturedAt, "DEV-01"
-        );
 
         when(deviceRepository.findByCode("DEV-01"))
                 .thenReturn(Optional.of(Device.restore(1L, "DEV-01", "Sensor A", "192.168.1.1", 8080, "Sede Central", 10L, true, LocalDateTime.now())));
 
-        var privateKey = mock(PrivateKey.class);
         java.security.KeyPairGenerator kpg = java.security.KeyPairGenerator.getInstance("RSA");
         kpg.initialize(2048);
         var pair = kpg.generateKeyPair();
@@ -176,13 +127,6 @@ class MarkAttendanceUseCaseTest {
         var checkInTime = LocalDateTime.of(2025, 7, 15, 9, 0);
         var attendanceDate = LocalDate.of(2025, 7, 15);
 
-        var command = new MarkAttendanceCommand(
-                java.util.Base64.getEncoder().encodeToString("tpl".getBytes()),
-                java.util.Base64.getEncoder().encodeToString("key".getBytes()),
-                java.util.Base64.getEncoder().encodeToString("iv".getBytes()),
-                java.util.Base64.getEncoder().encodeToString("tag".getBytes()),
-                capturedAt, "DEV-01"
-        );
 
         when(deviceRepository.findByCode("DEV-01"))
                 .thenReturn(Optional.of(Device.restore(1L, "DEV-01", "Sensor A", "192.168.1.1", 8080, "Sede Central", 10L, true, LocalDateTime.now())));
@@ -256,7 +200,6 @@ class MarkAttendanceUseCaseTest {
 
     @Test
     void mark_shouldThrow_whenNoBiometricMatch() throws Exception {
-        var command = buildCommand("DEV-01");
         when(deviceRepository.findByCode("DEV-01"))
                 .thenReturn(Optional.of(Device.restore(1L, "DEV-01", "Sensor A", "192.168.1.1", 8080, "Sede Central", 10L, true, LocalDateTime.now())));
 
@@ -298,7 +241,6 @@ class MarkAttendanceUseCaseTest {
 
     @Test
     void mark_shouldThrow_whenBiometricIdentifyReturnsEmpty() throws Exception {
-        var command = buildCommand("DEV-01");
         when(deviceRepository.findByCode("DEV-01"))
                 .thenReturn(Optional.of(Device.restore(1L, "DEV-01", "Sensor A", "192.168.1.1", 8080, "Sede Central", 10L, true, LocalDateTime.now())));
 
@@ -340,7 +282,6 @@ class MarkAttendanceUseCaseTest {
     @Test
     void mark_shouldThrow_whenBothCheckInAndCheckOutExist() throws Exception {
         var capturedAt = LocalDateTime.of(2025, 7, 15, 10, 0);
-        var command = buildCommand("DEV-01");
         var attendanceDate = LocalDate.of(2025, 7, 15);
 
         when(deviceRepository.findByCode("DEV-01"))

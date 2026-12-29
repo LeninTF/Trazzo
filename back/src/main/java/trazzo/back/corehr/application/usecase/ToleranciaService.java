@@ -65,7 +65,7 @@ public class ToleranciaService implements ToleranciaUseCase {
             );
         }
         if (command.activo() != null) {
-            if (command.activo()) {
+            if (Boolean.TRUE.equals(command.activo())) {
                 tolerancia.activate();
             } else {
                 tolerancia.deactivate();

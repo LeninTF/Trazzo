@@ -4,12 +4,10 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import trazzo.back.incidents.domain.exception.*;
-import trazzo.back.incidents.infrastructure.adapters.in.web.dto.ErrorResponse;
 
 import java.util.List;
 

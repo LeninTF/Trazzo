@@ -189,4 +189,15 @@ class TenantSettingsRecordMapperTest {
         assertThrows(IllegalArgumentException.class,
                 () -> TenantSettingsRecordMapper.toDomain(entity));
     }
+
+    @Test
+    void shouldIdentifyTheRowWhenUserIdIsNull() {
+        var entity = new TenantSettingsRecordEntity();
+        entity.setId(6L);
+        entity.setChangeReason("reason");
+
+        var ex = assertThrows(IllegalArgumentException.class, () -> TenantSettingsRecordMapper.toDomain(entity));
+
+        assertEquals("Tenant settings record 6 has no user id", ex.getMessage());
+    }
 }

@@ -12,6 +12,8 @@ import trazzo.back.corehr.infrastructure.adapters.in.web.dto.ErrorResponse.Valid
 @RestControllerAdvice("trazzo.back.corehr")
 public class CoreHrGlobalExceptionHandler {
 
+    private static final String UNPROCESSABLE_ENTITY_TITLE = "Unprocessable Entity";
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ErrorResponse> handleIllegalArgument(IllegalArgumentException ex) {
         var error = new ErrorResponse(HttpStatus.BAD_REQUEST.value(), "Bad Request", ex.getMessage());
@@ -32,43 +34,43 @@ public class CoreHrGlobalExceptionHandler {
 
     @ExceptionHandler(InvalidAttendanceException.class)
     public ResponseEntity<ErrorResponse> handleInvalidAttendance(InvalidAttendanceException ex) {
-        var error = new ErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY.value(), "Unprocessable Entity", ex.getMessage());
+        var error = new ErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY.value(), UNPROCESSABLE_ENTITY_TITLE, ex.getMessage());
         return ResponseEntity.unprocessableEntity().body(error);
     }
 
     @ExceptionHandler(InactiveDeviceException.class)
     public ResponseEntity<ErrorResponse> handleInactiveDevice(InactiveDeviceException ex) {
-        var error = new ErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY.value(), "Unprocessable Entity", ex.getMessage());
+        var error = new ErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY.value(), UNPROCESSABLE_ENTITY_TITLE, ex.getMessage());
         return ResponseEntity.unprocessableEntity().body(error);
     }
 
     @ExceptionHandler(InvalidScheduleException.class)
     public ResponseEntity<ErrorResponse> handleInvalidSchedule(InvalidScheduleException ex) {
-        var error = new ErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY.value(), "Unprocessable Entity", ex.getMessage());
+        var error = new ErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY.value(), UNPROCESSABLE_ENTITY_TITLE, ex.getMessage());
         return ResponseEntity.unprocessableEntity().body(error);
     }
 
     @ExceptionHandler(InvalidShiftException.class)
     public ResponseEntity<ErrorResponse> handleInvalidShift(InvalidShiftException ex) {
-        var error = new ErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY.value(), "Unprocessable Entity", ex.getMessage());
+        var error = new ErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY.value(), UNPROCESSABLE_ENTITY_TITLE, ex.getMessage());
         return ResponseEntity.unprocessableEntity().body(error);
     }
 
     @ExceptionHandler(InvalidToleranciaException.class)
     public ResponseEntity<ErrorResponse> handleInvalidTolerancia(InvalidToleranciaException ex) {
-        var error = new ErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY.value(), "Unprocessable Entity", ex.getMessage());
+        var error = new ErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY.value(), UNPROCESSABLE_ENTITY_TITLE, ex.getMessage());
         return ResponseEntity.unprocessableEntity().body(error);
     }
 
     @ExceptionHandler(InvalidNonWorkingDaysException.class)
     public ResponseEntity<ErrorResponse> handleInvalidNonWorkingDays(InvalidNonWorkingDaysException ex) {
-        var error = new ErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY.value(), "Unprocessable Entity", ex.getMessage());
+        var error = new ErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY.value(), UNPROCESSABLE_ENTITY_TITLE, ex.getMessage());
         return ResponseEntity.unprocessableEntity().body(error);
     }
 
     @ExceptionHandler(InvalidTenantUserException.class)
     public ResponseEntity<ErrorResponse> handleInvalidTenantUser(InvalidTenantUserException ex) {
-        var error = new ErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY.value(), "Unprocessable Entity", ex.getMessage());
+        var error = new ErrorResponse(HttpStatus.UNPROCESSABLE_ENTITY.value(), UNPROCESSABLE_ENTITY_TITLE, ex.getMessage());
         return ResponseEntity.unprocessableEntity().body(error);
     }
 

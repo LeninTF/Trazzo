@@ -3,11 +3,13 @@ package trazzo.back.corehr.infrastructure.adapters.out.notification;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.mockito.ArgumentMatchers.anyMap;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.web.client.RestClient;
 
 import java.time.LocalDate;
@@ -20,25 +22,20 @@ class ResendAttendanceNotificationAdapterTest {
         field.set(adapter, restClient);
     }
 
-    @Test
-    void notifyTardanza_shouldSkipWhenApiKeyIsBlank() {
-        var adapter = new ResendAttendanceNotificationAdapter("", "from@test.com");
+    @ParameterizedTest
+    @CsvSource(nullValues = "null", value = {
+            "'', to@test.com",
+            "null, to@test.com",
+            "re_key_xxx, null"
+    })
+    void notifyTardanza_shouldSkipWhenApiKeyOrRecipientIsMissing(String apiKey, String toEmail) throws Exception {
+        var adapter = new ResendAttendanceNotificationAdapter(apiKey, "from@test.com");
+        RestClient restClient = mock(RestClient.class);
+        injectRestClient(adapter, restClient);
 
-        adapter.notifyTardanza("to@test.com", "Juan Perez", 15, LocalDate.of(2025, 1, 15));
-    }
+        adapter.notifyTardanza(toEmail, "Juan Perez", 15, LocalDate.of(2025, 1, 15));
 
-    @Test
-    void notifyTardanza_shouldSkipWhenApiKeyIsNull() {
-        var adapter = new ResendAttendanceNotificationAdapter(null, "from@test.com");
-
-        adapter.notifyTardanza("to@test.com", "Juan Perez", 15, LocalDate.of(2025, 1, 15));
-    }
-
-    @Test
-    void notifyTardanza_shouldSkipWhenToEmailIsNull() {
-        var adapter = new ResendAttendanceNotificationAdapter("re_key_xxx", "from@test.com");
-
-        adapter.notifyTardanza(null, "Juan Perez", 15, LocalDate.of(2025, 1, 15));
+        verifyNoInteractions(restClient);
     }
 
     @Test

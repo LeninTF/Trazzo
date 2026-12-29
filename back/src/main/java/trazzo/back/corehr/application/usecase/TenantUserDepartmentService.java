@@ -10,7 +10,6 @@ import trazzo.back.corehr.application.port.out.TenantUserDepartmentRepositoryPor
 import trazzo.back.corehr.application.port.out.TenantUserPort;
 import trazzo.back.corehr.domain.model.employee.TenantUserDepartment;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -66,7 +65,7 @@ public class TenantUserDepartmentService implements TenantUserDepartmentUseCase 
             dept.endAssignment(command.endDate());
         }
         if (command.isPrimary() != null) {
-            if (command.isPrimary()) {
+            if (Boolean.TRUE.equals(command.isPrimary())) {
                 dept.markAsPrimary();
             } else {
                 dept.unmarkAsPrimary();

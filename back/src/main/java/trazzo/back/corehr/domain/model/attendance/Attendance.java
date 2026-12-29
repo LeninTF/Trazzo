@@ -5,6 +5,7 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -37,9 +38,9 @@ public class Attendance {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     @JsonIgnore
-    transient List<CoreHrDomainEvent> domainEvents = new ArrayList<>();
+    List<CoreHrDomainEvent> domainEvents = new ArrayList<>();
     @JsonIgnore
-    transient Clock clock = Clock.systemDefaultZone();
+    Clock clock = Clock.systemDefaultZone();
 
     private Attendance(
             String id,
@@ -85,7 +86,7 @@ public class Attendance {
             LocalTime scheduledEntryTime,
             int toleranceMinutes
     ) {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.systemDefault());
         LocalDate today = now.toLocalDate();
         LocalTime actualCheckIn = now.toLocalTime();
 

@@ -10,6 +10,7 @@ import trazzo.back.corehr.application.port.out.EventPublisherPort;
 import trazzo.back.corehr.domain.event.AttendanceSyncBatchAcceptedEvent;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -60,7 +61,7 @@ public class SyncAttendanceUseCase {
         }
 
         eventPublisher.publish(new AttendanceSyncBatchAcceptedEvent(
-                correlationId, acceptedCount, tenantUserId, LocalDateTime.now()));
+                correlationId, acceptedCount, tenantUserId, LocalDateTime.now(ZoneId.systemDefault())));
 
         return new SyncBatchResult(correlationId, acceptedCount, itemResults);
     }

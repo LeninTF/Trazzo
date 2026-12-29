@@ -43,7 +43,7 @@ class IncidentsDataJpaTest {
         type.setDescripcion("Permiso por vacaciones");
         type.setActivo(true);
 
-        var saved = incidentTypeRepository.save(type);
+        incidentTypeRepository.save(type);
 
         Optional<IncidentTypeEntity> found = incidentTypeRepository.findByNombre("Vacaciones");
         assertThat(found).isPresent();

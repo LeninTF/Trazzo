@@ -2,6 +2,7 @@ package trazzo.back.saasglobal.application.usecase;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -47,7 +48,7 @@ public class TenantPlanSubscriptionService implements SubscribeToPlanUseCase {
 
         cancelCurrentSubscriptionIfAny(tenant.getId());
 
-        Subscription subscription = Subscription.createTrial(tenant.getId(), plan.getId(), BigDecimal.ZERO, LocalDate.now());
+        Subscription subscription = Subscription.createTrial(tenant.getId(), plan.getId(), BigDecimal.ZERO, LocalDate.now(ZoneId.systemDefault()));
         subscriptionRepository.save(subscription);
 
         PreapprovalCreated preapproval = mercadoPagoSubscriptionPort.createPreapproval(new PreapprovalRequest(

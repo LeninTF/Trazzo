@@ -53,7 +53,7 @@ public class DeviceService implements DeviceUseCase {
             );
         }
         if (command.state() != null) {
-            if (command.state()) {
+            if (Boolean.TRUE.equals(command.state())) {
                 device.activate();
             } else {
                 device.deactivate();

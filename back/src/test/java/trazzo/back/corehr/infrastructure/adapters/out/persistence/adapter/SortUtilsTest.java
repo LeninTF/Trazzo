@@ -3,14 +3,14 @@ package trazzo.back.corehr.infrastructure.adapters.out.persistence.adapter;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.Sort;
 
-import java.util.function.Function;
+import java.util.function.UnaryOperator;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 class SortUtilsTest {
 
-    private static final Function<String, String> IDENTITY = Function.identity();
-    private static final Function<String, String> FIELD_MAPPER = f -> switch (f) {
+    private static final UnaryOperator<String> IDENTITY = UnaryOperator.identity();
+    private static final UnaryOperator<String> FIELD_MAPPER = f -> switch (f) {
         case "name" -> "name";
         case "createdAt", "created_at" -> "createdAt";
         default -> "createdAt";

@@ -4,13 +4,13 @@ import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.Sort;
 
 import java.util.Map;
-import java.util.function.Function;
+import java.util.function.UnaryOperator;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class SortUtilsTest {
 
-    private final Function<String, String> fieldMapper = Map.of(
+    private final UnaryOperator<String> fieldMapper = Map.of(
             "createdAt", "createdAt",
             "updatedAt", "updatedAt",
             "entity", "entity"

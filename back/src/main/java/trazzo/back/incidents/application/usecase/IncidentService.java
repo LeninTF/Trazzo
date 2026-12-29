@@ -16,6 +16,7 @@ import trazzo.back.incidents.domain.model.IncidentType;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -95,7 +96,7 @@ public class IncidentService implements IncidentUseCase {
 
         if (command.state() == IncidentState.APROBADO) {
             if (command.daysGranted() != null && command.daysGranted() > 0) {
-                var startDate = LocalDate.now();
+                var startDate = LocalDate.now(ZoneId.systemDefault());
                 var endDate = startDate.plusDays(command.daysGranted() - 1);
                 incident.approveWithPermission(startDate, endDate, command.daysGranted());
             } else {

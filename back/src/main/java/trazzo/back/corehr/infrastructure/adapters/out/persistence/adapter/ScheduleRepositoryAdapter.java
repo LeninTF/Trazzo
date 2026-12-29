@@ -2,7 +2,6 @@ package trazzo.back.corehr.infrastructure.adapters.out.persistence.adapter;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import trazzo.back.corehr.application.port.out.ScheduleRepositoryPort;
@@ -18,6 +17,7 @@ import java.util.Optional;
 @Transactional(readOnly = true)
 public class ScheduleRepositoryAdapter implements ScheduleRepositoryPort {
 
+    private static final String FIELD_CREATED_AT = "createdAt";
     private final ScheduleJpaRepository scheduleRepo;
 
     @Override
@@ -39,9 +39,9 @@ public class ScheduleRepositoryAdapter implements ScheduleRepositoryPort {
             case "name" -> "name";
             case "entry_time", "entryTime" -> "entryTime";
             case "departure_time", "departureTime" -> "departureTime";
-            case "created_at", "createdAt" -> "createdAt";
+            case "created_at", FIELD_CREATED_AT -> FIELD_CREATED_AT;
             case "updated_at", "updatedAt" -> "updatedAt";
-            default -> "createdAt";
+            default -> FIELD_CREATED_AT;
         });
         var pageable = PageRequest.of(page, size, sortObj);
         return (shiftId == null

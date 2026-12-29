@@ -7,7 +7,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
-import trazzo.back.audit.domain.model.tenant.Session;
 import trazzo.back.audit.domain.model.tenant.SessionState;
 import trazzo.back.audit.infrastructure.adapters.out.persistence.entity.SessionEntity;
 import trazzo.back.audit.infrastructure.adapters.out.persistence.repository.SessionJpaRepository;
@@ -128,7 +127,6 @@ class SessionRepositoryAdapterTest {
 
     @Test
     void count_shouldFilterByState() {
-        var entity1 = createEntity();
         var entity2 = createEntity();
         entity2.setId(2L);
         entity2.setLogoutAt(now);

@@ -9,7 +9,9 @@ import trazzo.back.saasglobal.application.port.in.SubscriptionUseCase;
 import trazzo.back.saasglobal.application.port.out.PlanRepositoryPort;
 import trazzo.back.saasglobal.application.port.out.SubscriptionRepositoryPort;
 import trazzo.back.saasglobal.application.port.out.TenantRepositoryPort;
+import trazzo.back.saasglobal.domain.model.multitenancy.Plan;
 import trazzo.back.saasglobal.domain.model.multitenancy.Subscription;
+import trazzo.back.saasglobal.domain.model.multitenancy.Tenant;
 
 @Service
 @RequiredArgsConstructor
@@ -29,10 +31,10 @@ public class SubscriptionService implements SubscriptionUseCase {
 
     private SubscriptionResult toResult(Subscription subscription) {
         String tenantName = tenantRepository.findById(subscription.getTenantId())
-                .map(tenant -> tenant.getSubDomain())
+                .map(Tenant::getSubDomain)
                 .orElse(subscription.getTenantId());
         String planName = planRepository.findById(subscription.getPlanId())
-                .map(plan -> plan.getName())
+                .map(Plan::getName)
                 .orElse(null);
         return new SubscriptionResult(
                 subscription.getId(),

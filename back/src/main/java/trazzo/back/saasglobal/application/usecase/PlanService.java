@@ -111,7 +111,7 @@ public class PlanService implements PlanUseCase {
                 return;
             }
             if (rawValue instanceof Boolean bool) {
-                if (bool) {
+                if (Boolean.TRUE.equals(bool)) {
                     planFeatureRepository.save(
                             PlanFeature.create(planId, featureId, "BOOLEAN", "true", today));
                 }

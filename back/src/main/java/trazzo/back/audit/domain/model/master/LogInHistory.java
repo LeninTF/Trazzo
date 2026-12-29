@@ -5,13 +5,13 @@ import lombok.Getter;
 
 @Getter
 public class LogInHistory {
-    private String id;
-    private String userId;
-    private String attemptedEmail;
-    private StatusLogin status;
-    private String ipAddress;
-    private String userAgent;
-    private LocalDateTime createdAt;
+    private final String id;
+    private final String userId;
+    private final String attemptedEmail;
+    private final StatusLogin status;
+    private final String ipAddress;
+    private final String userAgent;
+    private final LocalDateTime createdAt;
 
     public LogInHistory(
             String id,

@@ -36,6 +36,10 @@ public final class TenantSettingsRecordMapper {
     }
 
     public static TenantSettingsRecord toDomain(TenantSettingsRecordEntity entity) {
+        // user_id admite NULL en BD: se falla aquí con el id de la fila, no con un error genérico del dominio.
+        if (entity.getUserId() == null) {
+            throw new IllegalArgumentException("Tenant settings record " + entity.getId() + " has no user id");
+        }
         return new TenantSettingsRecord(
                 entity.getId(),
                 entity.getTenantSettingId() != null ? entity.getTenantSettingId().toString() : null,
@@ -43,7 +47,7 @@ public final class TenantSettingsRecordMapper {
                 entity.getDbHost(),
                 entity.getDbUser(),
                 entity.getDbPassword(),
-                entity.getUserId() != null ? entity.getUserId().toString() : null,
+                entity.getUserId().toString(),
                 entity.getChangeReason(),
                 entity.getCreatedAt()
         );

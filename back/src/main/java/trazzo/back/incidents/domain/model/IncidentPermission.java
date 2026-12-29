@@ -3,6 +3,7 @@ package trazzo.back.incidents.domain.model;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -20,7 +21,7 @@ public class IncidentPermission {
     private int daysGranted;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    transient Clock clock = Clock.systemDefaultZone();
+    Clock clock = Clock.systemDefaultZone();
 
     private IncidentPermission(
             Integer id,
@@ -46,7 +47,7 @@ public class IncidentPermission {
             LocalDate endDate,
             int daysGranted
     ) {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.systemDefault());
         return new IncidentPermission(null, incidentId, startDate, endDate, daysGranted, now, now);
     }
 

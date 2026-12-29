@@ -9,7 +9,6 @@ import org.junit.jupiter.api.Test;
 import trazzo.back.corehr.application.dto.command.MarkAttendanceCommand;
 import trazzo.back.corehr.application.dto.command.SyncAttendanceBatchItemCommand;
 import trazzo.back.corehr.application.dto.result.AttendanceResult;
-import trazzo.back.corehr.application.dto.result.SyncItemResult;
 import trazzo.back.corehr.application.port.out.AttendanceRepositoryPort;
 import trazzo.back.corehr.application.port.out.EventPublisherPort;
 import trazzo.back.corehr.domain.model.AttendanceState;
@@ -226,7 +225,6 @@ class SyncAttendanceUseCaseTest {
 
         when(attendanceRepository.existsByOfflineEventIdAndDeviceCode(anyInt(), anyString())).thenReturn(false);
 
-        var failResult = mock(MarkAttendanceCommand.class);
         when(markAttendanceUseCase.mark(any(MarkAttendanceCommand.class)))
                 .thenThrow(new RuntimeException("Network error"))
                 .thenReturn(buildResult("att-2", tenantUserId, AttendanceState.PUNTUAL, 0,

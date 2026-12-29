@@ -10,7 +10,6 @@ import trazzo.back.reports.domain.model.closure.MonthlyClosure;
 import trazzo.back.reports.domain.model.closure.MonthlyClosureDetail;
 import trazzo.back.shared.application.port.out.FileStoragePort;
 
-import java.io.ByteArrayInputStream;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;

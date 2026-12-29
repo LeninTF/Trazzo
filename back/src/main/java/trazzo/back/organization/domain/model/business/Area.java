@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import trazzo.back.organization.domain.OrgValidation;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
@@ -33,7 +34,7 @@ public class Area {
     }
 
     public static Area create(Long branchId, String name, String description) {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.systemDefault());
         return new Area(null, branchId, name, description, true, now, now, null);
     }
 
@@ -50,11 +51,11 @@ public class Area {
 
     public void softDelete() {
         this.state = false;
-        this.deletedAt = LocalDateTime.now();
+        this.deletedAt = LocalDateTime.now(ZoneId.systemDefault());
         touch();
     }
 
     private void touch() {
-        this.updatedAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now(ZoneId.systemDefault());
     }
 }

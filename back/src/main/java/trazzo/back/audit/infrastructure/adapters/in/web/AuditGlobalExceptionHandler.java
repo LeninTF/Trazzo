@@ -19,6 +19,7 @@ import trazzo.back.audit.infrastructure.adapters.in.web.dto.ErrorResponse.Valida
 public class AuditGlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(AuditGlobalExceptionHandler.class);
+    private static final String BAD_REQUEST_TITLE = "Bad Request";
 
     @ExceptionHandler(AuditNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleAuditNotFound(AuditNotFoundException ex) {
@@ -30,14 +31,14 @@ public class AuditGlobalExceptionHandler {
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ErrorResponse> handleIllegalArgument(IllegalArgumentException ex) {
         log.warn("Invalid argument: {}", ex.getMessage());
-        var error = new ErrorResponse(HttpStatus.BAD_REQUEST.value(), "Bad Request", ex.getMessage());
+        var error = new ErrorResponse(HttpStatus.BAD_REQUEST.value(), BAD_REQUEST_TITLE, ex.getMessage());
         return ResponseEntity.badRequest().body(error);
     }
 
     @ExceptionHandler(IllegalStateException.class)
     public ResponseEntity<ErrorResponse> handleIllegalState(IllegalStateException ex) {
         log.warn("Illegal state: {}", ex.getMessage());
-        var error = new ErrorResponse(HttpStatus.BAD_REQUEST.value(), "Bad Request", ex.getMessage());
+        var error = new ErrorResponse(HttpStatus.BAD_REQUEST.value(), BAD_REQUEST_TITLE, ex.getMessage());
         return ResponseEntity.badRequest().body(error);
     }
 
@@ -61,7 +62,7 @@ public class AuditGlobalExceptionHandler {
     @ExceptionHandler(DateTimeParseException.class)
     public ResponseEntity<ErrorResponse> handleDateTimeParse(DateTimeParseException ex) {
         log.warn("Invalid date format: {}", ex.getMessage());
-        var error = new ErrorResponse(HttpStatus.BAD_REQUEST.value(), "Bad Request", "Invalid date format");
+        var error = new ErrorResponse(HttpStatus.BAD_REQUEST.value(), BAD_REQUEST_TITLE, "Invalid date format");
         return ResponseEntity.badRequest().body(error);
     }
 

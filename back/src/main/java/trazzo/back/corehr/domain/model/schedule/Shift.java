@@ -2,6 +2,7 @@ package trazzo.back.corehr.domain.model.schedule;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -16,7 +17,7 @@ public class Shift {
     private String description;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    transient Clock clock = Clock.systemDefaultZone();
+    Clock clock = Clock.systemDefaultZone();
 
     private Shift(Long id, String name, String description, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;
@@ -27,7 +28,7 @@ public class Shift {
     }
 
     public static Shift create(String name, String description) {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.systemDefault());
         return new Shift(null, name, description, now, now);
     }
 

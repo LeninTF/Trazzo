@@ -1,8 +1,8 @@
 package trazzo.back.corehr.domain.model.schedule;
 
-import java.time.Clock;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.ZoneId;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -38,7 +38,7 @@ public class Schedule extends BaseDomainModel {
     }
 
     public static Schedule create(Long shiftId, String name, String description, LocalTime entryTime, LocalTime departureTime) {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.systemDefault());
         return new Schedule(null, shiftId, name, description, entryTime, departureTime, now, now);
     }
 

@@ -2,18 +2,18 @@ package trazzo.back.audit.infrastructure.adapters.out.persistence.adapter;
 
 import org.springframework.data.domain.Sort;
 
-import java.util.function.Function;
+import java.util.function.UnaryOperator;
 
 public final class SortUtils {
 
     private SortUtils() {
     }
 
-    public static Sort parseSort(String sort, Function<String, String> fieldMapper) {
+    public static Sort parseSort(String sort, UnaryOperator<String> fieldMapper) {
         return parseSort(sort, fieldMapper, "createdAt");
     }
 
-    public static Sort parseSort(String sort, Function<String, String> fieldMapper, String defaultField) {
+    public static Sort parseSort(String sort, UnaryOperator<String> fieldMapper, String defaultField) {
         if (sort == null || sort.isBlank()) {
             return Sort.by(Sort.Direction.DESC, defaultField);
         }

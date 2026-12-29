@@ -7,14 +7,12 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
-import trazzo.back.audit.domain.model.master.LogInHistory;
 import trazzo.back.audit.domain.model.master.StatusLogin;
 import trazzo.back.audit.infrastructure.adapters.out.persistence.entity.LogInHistoryEntity;
 import trazzo.back.audit.infrastructure.adapters.out.persistence.repository.LogInHistoryJpaRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;

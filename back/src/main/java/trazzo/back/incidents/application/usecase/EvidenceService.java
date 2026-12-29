@@ -6,7 +6,6 @@ import trazzo.back.incidents.application.dto.result.IncidentEvidenceResult;
 import trazzo.back.incidents.application.port.in.EvidenceUseCase;
 import trazzo.back.incidents.application.port.out.EventPublisherPort;
 import trazzo.back.incidents.application.port.out.IncidentRepositoryPort;
-import trazzo.back.incidents.domain.model.Incident;
 import trazzo.back.incidents.domain.model.IncidentEvidence;
 import trazzo.back.shared.application.port.out.FileStoragePort;
 
@@ -15,6 +14,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class EvidenceService implements EvidenceUseCase {
 
+    private static final String NOT_FOUND_MESSAGE = "Incidencia no encontrada: ";
     private final IncidentRepositoryPort incidentRepository;
     private final EventPublisherPort eventPublisher;
     private final FileStoragePort fileStoragePort;
@@ -22,7 +22,7 @@ public class EvidenceService implements EvidenceUseCase {
     @Override
     public IncidentEvidenceResult create(Integer incidentId, CreateEvidenceCommand command) {
         var incident = incidentRepository.findById(incidentId)
-                .orElseThrow(() -> new IllegalArgumentException("Incidencia no encontrada: " + incidentId));
+                .orElseThrow(() -> new IllegalArgumentException(NOT_FOUND_MESSAGE + incidentId));
 
         var evidence = IncidentEvidence.create(incidentId, command.fileName(), command.fileKey(),
                 command.mimeType(), command.fileSize());
@@ -43,7 +43,7 @@ public class EvidenceService implements EvidenceUseCase {
     @Override
     public List<IncidentEvidenceResult> findAllByIncidentId(Integer incidentId) {
         var incident = incidentRepository.findById(incidentId)
-                .orElseThrow(() -> new IllegalArgumentException("Incidencia no encontrada: " + incidentId));
+                .orElseThrow(() -> new IllegalArgumentException(NOT_FOUND_MESSAGE + incidentId));
 
         return incident.getEvidences().stream()
                 .filter(e -> !e.isDeleted())
@@ -54,7 +54,7 @@ public class EvidenceService implements EvidenceUseCase {
     @Override
     public IncidentEvidenceResult findEvidence(Integer incidentId, Integer evidenceId) {
         var incident = incidentRepository.findById(incidentId)
-                .orElseThrow(() -> new IllegalArgumentException("Incidencia no encontrada: " + incidentId));
+                .orElseThrow(() -> new IllegalArgumentException(NOT_FOUND_MESSAGE + incidentId));
         var evidence = incident.getEvidences().stream()
                 .filter(e -> e.getId() != null && e.getId().equals(evidenceId) && !e.isDeleted())
                 .findFirst()
@@ -66,7 +66,7 @@ public class EvidenceService implements EvidenceUseCase {
     @Override
     public void delete(Integer incidentId, Integer evidenceId) {
         var incident = incidentRepository.findById(incidentId)
-                .orElseThrow(() -> new IllegalArgumentException("Incidencia no encontrada: " + incidentId));
+                .orElseThrow(() -> new IllegalArgumentException(NOT_FOUND_MESSAGE + incidentId));
 
         incident.deleteEvidence(evidenceId);
         incidentRepository.save(incident);

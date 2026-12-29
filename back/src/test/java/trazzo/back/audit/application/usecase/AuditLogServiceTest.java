@@ -6,9 +6,6 @@ import static org.mockito.Mockito.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import trazzo.back.audit.application.dto.result.AuditLogDetailResult;
-import trazzo.back.audit.application.dto.result.AuditLogResult;
-import trazzo.back.audit.application.dto.result.PaginatedResult;
 import trazzo.back.audit.application.port.out.AuditRepositoryPort;
 import trazzo.back.audit.application.port.out.TenantInfoPort;
 import trazzo.back.audit.application.port.out.UserInfoPort;

@@ -3,6 +3,7 @@ package trazzo.back.organization.domain.model.roles;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 @Getter
 public class RolePermissions {
@@ -18,7 +19,7 @@ public class RolePermissions {
     }
 
     public static RolePermissions create(String roleId, String permissionId) {
-        return new RolePermissions(roleId, permissionId, LocalDateTime.now());
+        return new RolePermissions(roleId, permissionId, LocalDateTime.now(ZoneId.systemDefault()));
     }
 
     public static RolePermissions restore(String roleId, String permissionId, LocalDateTime createdAt) {

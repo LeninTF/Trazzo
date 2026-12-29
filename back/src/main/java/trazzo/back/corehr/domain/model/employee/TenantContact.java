@@ -1,6 +1,7 @@
 package trazzo.back.corehr.domain.model.employee;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -30,7 +31,7 @@ public class TenantContact extends BaseDomainModel {
     }
 
     public static TenantContact create(Long tenantUserId, String type) {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.systemDefault());
         return new TenantContact(null, tenantUserId, type, now, now, null);
     }
 

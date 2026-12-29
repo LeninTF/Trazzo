@@ -2,6 +2,7 @@ package trazzo.back.corehr.domain.model.employee;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.UUID;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -19,7 +20,7 @@ public class TenantUser {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private LocalDateTime deletedAt;
-    transient Clock clock = Clock.systemDefaultZone();
+    Clock clock = Clock.systemDefaultZone();
 
     private TenantUser(
             Long id,
@@ -38,7 +39,7 @@ public class TenantUser {
     }
 
     public static TenantUser create(UUID masterUserId) {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.systemDefault());
         return new TenantUser(null, masterUserId, TenantUserState.ACTIVO, now, now, null);
     }
 

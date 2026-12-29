@@ -2,6 +2,7 @@ package trazzo.back.incidents.domain.model;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -17,7 +18,7 @@ public class IncidentType {
     private boolean activo;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    transient Clock clock = Clock.systemDefaultZone();
+    Clock clock = Clock.systemDefaultZone();
 
     private IncidentType(
             Integer id,
@@ -36,7 +37,7 @@ public class IncidentType {
     }
 
     public static IncidentType create(String nombre, String descripcion) {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.systemDefault());
         return new IncidentType(null, nombre, descripcion, true, now, now);
     }
 

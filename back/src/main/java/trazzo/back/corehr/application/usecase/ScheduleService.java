@@ -70,7 +70,7 @@ public class ScheduleService implements ScheduleUseCase {
 
     @Override
     public void deleteById(Long id) {
-        var schedule = scheduleRepository.findById(id)
+        scheduleRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Schedule no encontrado: " + id));
         if (userScheduleRepository.count(null, id) > 0) {
             throw new IllegalStateException("El schedule tiene user_schedules o asistencias activas.");

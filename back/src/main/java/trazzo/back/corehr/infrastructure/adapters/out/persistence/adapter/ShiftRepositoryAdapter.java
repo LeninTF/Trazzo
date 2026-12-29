@@ -17,6 +17,7 @@ import java.util.Optional;
 @Transactional(readOnly = true)
 public class ShiftRepositoryAdapter implements ShiftRepositoryPort {
 
+    private static final String FIELD_CREATED_AT = "createdAt";
     private final ShiftJpaRepository shiftRepo;
 
     @Override
@@ -36,9 +37,9 @@ public class ShiftRepositoryAdapter implements ShiftRepositoryPort {
     public List<Shift> findAll(String search, int page, int size, String sort) {
         var sortObj = SortUtils.parseSort(sort, f -> switch (f) {
             case "name" -> "name";
-            case "created_at", "createdAt" -> "createdAt";
+            case "created_at", FIELD_CREATED_AT -> FIELD_CREATED_AT;
             case "updated_at", "updatedAt" -> "updatedAt";
-            default -> "createdAt";
+            default -> FIELD_CREATED_AT;
         });
         var pageable = PageRequest.of(page, size, sortObj);
         return (search == null || search.isBlank()

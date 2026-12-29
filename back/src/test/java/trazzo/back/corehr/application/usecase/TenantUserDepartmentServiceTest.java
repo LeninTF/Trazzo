@@ -10,10 +10,8 @@ import trazzo.back.corehr.application.dto.command.PatchTenantUserDepartmentComma
 import trazzo.back.corehr.application.port.out.TenantUserDepartmentRepositoryPort;
 import trazzo.back.corehr.application.port.out.TenantUserPort;
 import trazzo.back.corehr.domain.model.employee.TenantUserDepartment;
-import trazzo.back.corehr.domain.model.employee.TenantUserDepartment;
 
 import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.Page;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -70,7 +68,7 @@ class TenantUserDepartmentServiceTest {
         when(departmentRepository.save(any())).thenAnswer(invocation -> invocation.<TenantUserDepartment>getArgument(0));
 
         var command = new CreateTenantUserDepartmentCommand(20L, true, LocalDate.of(2025, 6, 1), null);
-        var result = service.create(1L, command);
+        service.create(1L, command);
 
         assertEquals(LocalDate.of(2025, 5, 31), existingPrimary.getEndDate());
         verify(departmentRepository, times(2)).save(any());

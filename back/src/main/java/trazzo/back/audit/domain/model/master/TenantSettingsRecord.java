@@ -6,15 +6,15 @@ import lombok.Getter;
 
 @Getter
 public class TenantSettingsRecord {
-    private Long id;
-    private String tenantSettingId;
-    private String dbName;
-    private String dbHost;
-    private String dbUser;
-    private String dbPassword;
-    private String userId;
-    private String changeReason;
-    private LocalDateTime createdAt;
+    private final Long id;
+    private final String tenantSettingId;
+    private final String dbName;
+    private final String dbHost;
+    private final String dbUser;
+    private final String dbPassword;
+    private final String userId;
+    private final String changeReason;
+    private final LocalDateTime createdAt;
 
     public TenantSettingsRecord(
             Long id,

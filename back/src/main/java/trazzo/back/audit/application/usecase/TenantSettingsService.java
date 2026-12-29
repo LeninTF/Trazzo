@@ -39,11 +39,11 @@ public class TenantSettingsService implements TenantSettingsUseCase {
                 .orElseThrow(() -> new AuditNotFoundException("Tenant settings record not found: " + id));
     }
 
-    private TenantSettingsRecordResult toResult(TenantSettingsRecord record) {
+    private TenantSettingsRecordResult toResult(TenantSettingsRecord settingsRecord) {
         return new TenantSettingsRecordResult(
-                record.getId(), record.getTenantSettingId(), record.getDbName(),
-                record.getDbHost(), record.getDbUser(), record.getUserId(),
-                record.getChangeReason(), record.getCreatedAt()
+                settingsRecord.getId(), settingsRecord.getTenantSettingId(), settingsRecord.getDbName(),
+                settingsRecord.getDbHost(), settingsRecord.getDbUser(), settingsRecord.getUserId(),
+                settingsRecord.getChangeReason(), settingsRecord.getCreatedAt()
         );
     }
 }

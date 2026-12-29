@@ -2,6 +2,7 @@ package trazzo.back.incidents.domain.model;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -26,7 +27,7 @@ public class IncidentEvidence {
     private LocalDateTime uploadedAt;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    transient Clock clock = Clock.systemDefaultZone();
+    Clock clock = Clock.systemDefaultZone();
 
     private IncidentEvidence(
             Integer id,
@@ -61,7 +62,7 @@ public class IncidentEvidence {
             String mimeType,
             int fileSize
     ) {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.systemDefault());
         return new IncidentEvidence(
                 null,
                 incidentId,
@@ -192,6 +193,6 @@ public class IncidentEvidence {
         if (deletedAt != null) {
             return deletedAt;
         }
-        return LocalDateTime.now();
+        return LocalDateTime.now(ZoneId.systemDefault());
     }
 }

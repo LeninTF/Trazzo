@@ -4,6 +4,7 @@ import lombok.Getter;
 import trazzo.back.organization.domain.OrgValidation;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 @Getter
 public class TenantUserRole {
@@ -23,7 +24,7 @@ public class TenantUserRole {
     }
 
     public static TenantUserRole create(Long tenantUserId, String roleId, Long departmentId) {
-        return new TenantUserRole(null, tenantUserId, roleId, departmentId, LocalDateTime.now());
+        return new TenantUserRole(null, tenantUserId, roleId, departmentId, LocalDateTime.now(ZoneId.systemDefault()));
     }
 
     public static TenantUserRole restore(Long id, Long tenantUserId, String roleId,

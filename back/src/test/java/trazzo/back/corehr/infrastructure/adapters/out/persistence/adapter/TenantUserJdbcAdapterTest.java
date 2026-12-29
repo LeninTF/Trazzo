@@ -14,7 +14,6 @@ import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -523,5 +522,31 @@ class TenantUserJdbcAdapterTest {
                 LocalDateTime.now(), LocalDateTime.now(),
                 11, "DNI", "12345678", "Ana", "Perez", "Lopez",
                 "role-uuid-1", "admin");
+    }
+
+    @Test
+    void findStateById_mapsStateColumnToEnum() throws SQLException {
+        var rs = mock(ResultSet.class);
+        when(rs.getString("state")).thenReturn("ACTIVO");
+        when(jdbc.query(anyString(), any(RowMapper.class), eq(7L)))
+                .thenAnswer(inv -> List.of(inv.<RowMapper<?>>getArgument(1).mapRow(rs, 0)));
+
+        assertThat(adapter.findStateById(7L)).contains(TenantUserState.ACTIVO);
+    }
+
+    @Test
+    void findBasicInfoById_mapsEveryColumn() throws SQLException {
+        var rs = mock(ResultSet.class);
+        when(rs.getLong("id")).thenReturn(7L);
+        when(rs.getString("name")).thenReturn("Ana");
+        when(rs.getString("father_surname")).thenReturn("Perez");
+        when(rs.getString("mother_surname")).thenReturn("Lopez");
+        when(rs.getString("email")).thenReturn("ana@example.test");
+        when(rs.getString("phone")).thenReturn("999999999");
+        when(jdbc.query(anyString(), any(RowMapper.class), eq(7L)))
+                .thenAnswer(inv -> List.of(inv.<RowMapper<?>>getArgument(1).mapRow(rs, 0)));
+
+        assertThat(adapter.findBasicInfoById(7L)).contains(new TenantUserPort.TenantUserBasicInfo(
+                7L, "Ana", "Perez", "Lopez", "ana@example.test", "999999999"));
     }
 }

@@ -20,6 +20,7 @@ import trazzo.back.reports.domain.model.closure.MonthlyClosure;
 import trazzo.back.reports.domain.model.closure.MonthlyClosureDetail;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.UUID;
 
@@ -58,7 +59,7 @@ public class CreateMonthlyClosureService implements CreateMonthlyClosureUseCase 
                 month, year);
 
         UUID closureId = UUID.randomUUID();
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.systemDefault());
 
         List<MonthlyClosureDetail> details = summaries.stream()
                 .map(s -> new MonthlyClosureDetail(

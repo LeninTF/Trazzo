@@ -12,7 +12,6 @@ import trazzo.back.audit.domain.exception.AuditNotFoundException;
 import trazzo.back.audit.domain.model.master.Action;
 import trazzo.back.audit.domain.model.master.Audit;
 import trazzo.back.audit.infrastructure.adapters.out.persistence.adapter.SortUtils;
-import trazzo.back.audit.application.port.out.UserInfoPort.UserInfo;
 import org.springframework.data.domain.PageRequest;
 
 import java.time.LocalDate;

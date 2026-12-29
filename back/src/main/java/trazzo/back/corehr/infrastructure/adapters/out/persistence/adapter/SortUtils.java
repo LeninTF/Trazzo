@@ -2,14 +2,14 @@ package trazzo.back.corehr.infrastructure.adapters.out.persistence.adapter;
 
 import org.springframework.data.domain.Sort;
 
-import java.util.function.Function;
+import java.util.function.UnaryOperator;
 
 final class SortUtils {
 
     private SortUtils() {
     }
 
-    static Sort parseSort(String sort, Function<String, String> fieldMapper) {
+    static Sort parseSort(String sort, UnaryOperator<String> fieldMapper) {
         if (sort == null || sort.isBlank()) {
             return Sort.by(Sort.Direction.DESC, "createdAt");
         }

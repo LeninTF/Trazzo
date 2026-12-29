@@ -8,20 +8,20 @@ import lombok.Getter;
 @Getter
 
 public class SystemAudit {
-    private Long id;
-    private String userTenantId;
-    private SystemActions systemActions;
-    private String module;
-    private String entity;
-    private String entityId;
-    private HttpMethod httpMethod;
-    private String endpoint;
-    private String description;
-    private Map<String, Object> previousValue;
-    private Map<String, Object> newValue;
-    private String ipAddress;
-    private String result;
-    private LocalDateTime createdAt;
+    private final Long id;
+    private final String userTenantId;
+    private final SystemActions systemActions;
+    private final String module;
+    private final String entity;
+    private final String entityId;
+    private final HttpMethod httpMethod;
+    private final String endpoint;
+    private final String description;
+    private final Map<String, Object> previousValue;
+    private final Map<String, Object> newValue;
+    private final String ipAddress;
+    private final String result;
+    private final LocalDateTime createdAt;
 
     public SystemAudit(
             Long id,

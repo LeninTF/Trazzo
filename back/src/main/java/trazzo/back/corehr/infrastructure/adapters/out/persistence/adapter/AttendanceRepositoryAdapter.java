@@ -4,12 +4,12 @@ import java.sql.Date;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -30,6 +30,27 @@ public class AttendanceRepositoryAdapter implements AttendanceRepositoryPort {
     private final AttendanceJpaRepository attendanceRepo;
     private final NamedParameterJdbcTemplate namedParameterJdbcTemplate;
 
+    private static final String COL_CHECK_IN = "check_in";
+    private static final String COL_CHECK_OUT = "check_out";
+    private static final String COL_STATE = "state";
+    private static final String FIELD_CREATED_AT = "createdAt";
+
+    private static final String COUNT_SQL = """
+            SELECT COUNT(DISTINCT a.id)
+            FROM attendances a
+            LEFT JOIN tenant_user_department tud ON tud.tenant_user_id = a.tenant_user_id
+            LEFT JOIN department d ON d.id = tud.department_id
+            LEFT JOIN area ar ON ar.id = d.area_id
+            WHERE (:tenantUserId IS NULL OR a.tenant_user_id = :tenantUserId)
+              AND (:state IS NULL OR a.state = :state)
+              AND (:dateFrom IS NULL OR a.attendance_date >= :dateFrom)
+              AND (:dateTo IS NULL OR a.attendance_date <= :dateTo)
+              AND (:departamentoId IS NULL OR d.id = :departamentoId)
+              AND (:areaId IS NULL OR ar.id = :areaId)
+              AND (:branchId IS NULL OR ar.branch_id = :branchId)
+              AND (tud.id IS NULL OR tud.end_date IS NULL OR tud.end_date >= :currentDate)
+            """;
+
     private static final RowMapper<Attendance> ATTENDANCE_ROW_MAPPER = new RowMapper<>() {
         @Override
         public Attendance mapRow(ResultSet rs, int rowNum) throws SQLException {
@@ -38,11 +59,11 @@ public class AttendanceRepositoryAdapter implements AttendanceRepositoryPort {
                     rs.getLong("tenant_user_id"),
                     getNullableLong(rs, "schedule_id"),
                     getNullableLong(rs, "device_id"),
-                    rs.getTimestamp("check_in") != null ? rs.getTimestamp("check_in").toLocalDateTime() : null,
-                    rs.getTimestamp("check_out") != null ? rs.getTimestamp("check_out").toLocalDateTime() : null,
+                    rs.getTimestamp(COL_CHECK_IN) != null ? rs.getTimestamp(COL_CHECK_IN).toLocalDateTime() : null,
+                    rs.getTimestamp(COL_CHECK_OUT) != null ? rs.getTimestamp(COL_CHECK_OUT).toLocalDateTime() : null,
                     rs.getDate("attendance_date").toLocalDate(),
                     rs.getInt("minutes_late"),
-                    AttendanceState.valueOf(rs.getString("state")),
+                    AttendanceState.valueOf(rs.getString(COL_STATE)),
                     getNullableInt(rs, "offline_event_id"),
                     rs.getString("device_code"),
                     rs.getTimestamp("created_at").toLocalDateTime(),
@@ -74,13 +95,13 @@ public class AttendanceRepositoryAdapter implements AttendanceRepositoryPort {
         }
         var sortObj = SortUtils.parseSort(sort, f -> switch (f) {
             case "attendance_date", "attendanceDate" -> "attendanceDate";
-            case "check_in", "checkIn" -> "checkIn";
-            case "check_out", "checkOut" -> "checkOut";
+            case COL_CHECK_IN, "checkIn" -> "checkIn";
+            case COL_CHECK_OUT, "checkOut" -> "checkOut";
             case "minutes_late", "minutesLate" -> "minutesLate";
-            case "state" -> "state";
-            case "created_at", "createdAt" -> "createdAt";
+            case COL_STATE -> COL_STATE;
+            case "created_at", FIELD_CREATED_AT -> FIELD_CREATED_AT;
             case "updated_at", "updatedAt" -> "updatedAt";
-            default -> "createdAt";
+            default -> FIELD_CREATED_AT;
         });
         var pageable = PageRequest.of(page, size, sortObj);
         Page<AttendanceEntity> result;
@@ -102,7 +123,7 @@ public class AttendanceRepositoryAdapter implements AttendanceRepositoryPort {
                        Long tenantUserId) {
         if (hasOrganizationFilter(branchId, areaId, departamentoId)) {
             var params = buildParams(branchId, areaId, departamentoId, dateFrom, dateTo, state, tenantUserId, null, null);
-            return namedParameterJdbcTemplate.queryForObject(buildCountSql(), params, Long.class);
+            return namedParameterJdbcTemplate.queryForObject(COUNT_SQL, params, Long.class);
         }
         if (hasAnyFilter(tenantUserId, state, dateFrom, dateTo)) {
             return attendanceRepo.countByFilters(tenantUserId, state, dateFrom, dateTo);
@@ -139,9 +160,9 @@ public class AttendanceRepositoryAdapter implements AttendanceRepositoryPort {
                 .addValue("departamentoId", departamentoId)
                 .addValue("dateFrom", dateFrom != null ? Date.valueOf(dateFrom) : null)
                 .addValue("dateTo", dateTo != null ? Date.valueOf(dateTo) : null)
-                .addValue("state", state != null ? state.name() : null)
+                .addValue(COL_STATE, state != null ? state.name() : null)
                 .addValue("tenantUserId", tenantUserId)
-                .addValue("currentDate", Date.valueOf(LocalDate.now()));
+                .addValue("currentDate", Date.valueOf(LocalDate.now(ZoneId.systemDefault())));
         if (page != null && size != null) {
             params.addValue("limit", size);
             params.addValue("offset", Math.max(page, 0) * size);
@@ -168,24 +189,6 @@ public class AttendanceRepositoryAdapter implements AttendanceRepositoryPort {
                 ORDER BY %s %s
                 LIMIT :limit OFFSET :offset
                 """.formatted(nativeSort.field(), nativeSort.direction());
-    }
-
-    private String buildCountSql() {
-        return """
-                SELECT COUNT(DISTINCT a.id)
-                FROM attendances a
-                LEFT JOIN tenant_user_department tud ON tud.tenant_user_id = a.tenant_user_id
-                LEFT JOIN department d ON d.id = tud.department_id
-                LEFT JOIN area ar ON ar.id = d.area_id
-                WHERE (:tenantUserId IS NULL OR a.tenant_user_id = :tenantUserId)
-                  AND (:state IS NULL OR a.state = :state)
-                  AND (:dateFrom IS NULL OR a.attendance_date >= :dateFrom)
-                  AND (:dateTo IS NULL OR a.attendance_date <= :dateTo)
-                  AND (:departamentoId IS NULL OR d.id = :departamentoId)
-                  AND (:areaId IS NULL OR ar.id = :areaId)
-                  AND (:branchId IS NULL OR ar.branch_id = :branchId)
-                  AND (tud.id IS NULL OR tud.end_date IS NULL OR tud.end_date >= :currentDate)
-                """;
     }
 
     private static Long getNullableLong(ResultSet rs, String column) throws SQLException {

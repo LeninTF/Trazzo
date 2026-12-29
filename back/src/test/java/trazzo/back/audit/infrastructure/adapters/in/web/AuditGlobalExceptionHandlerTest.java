@@ -1,8 +1,9 @@
 package trazzo.back.audit.infrastructure.adapters.in.web;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import java.time.format.DateTimeParseException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.http.MediaType;
 import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.security.authorization.AuthorizationDecision;
 import org.springframework.test.web.servlet.MockMvc;
@@ -108,5 +109,15 @@ class AuditGlobalExceptionHandlerTest {
         mockMvc.perform(get("/throw/not-found"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.details").doesNotExist());
+    }
+
+    @Test
+    void dateTimeParse_returns400WithoutLeakingInput() {
+        var response = new AuditGlobalExceptionHandler()
+                .handleDateTimeParse(new DateTimeParseException("Text 'x' could not be parsed", "x", 0));
+
+        assertEquals(400, response.getStatusCode().value());
+        assertEquals("Bad Request", response.getBody().error());
+        assertEquals("Invalid date format", response.getBody().message());
     }
 }

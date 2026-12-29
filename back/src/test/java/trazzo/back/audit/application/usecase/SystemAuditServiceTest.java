@@ -6,8 +6,6 @@ import static org.mockito.Mockito.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import trazzo.back.audit.application.dto.result.PaginatedResult;
-import trazzo.back.audit.application.dto.result.SystemAuditResult;
 import trazzo.back.audit.application.port.out.SystemAuditRepositoryPort;
 import trazzo.back.audit.domain.exception.AuditNotFoundException;
 import trazzo.back.audit.domain.model.tenant.HttpMethod;

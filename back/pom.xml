@@ -28,6 +28,8 @@
     </scm>
     <properties>
         <java.version>21</java.version>
+        <!-- Migraciones Flyway: inmutables una vez aplicadas, y Sonar las evalúa con reglas PL/SQL (Oracle) siendo PostgreSQL -->
+        <sonar.exclusions>src/main/resources/db/**/*.sql</sonar.exclusions>
         <spring-modulith.version>1.4.11</spring-modulith.version>
         <aws-sdk.version>2.29.0</aws-sdk.version>
         <!-- Security patches ahead of the versions Spring Boot 3.5.16 manages; drop each one once Boot catches up -->
