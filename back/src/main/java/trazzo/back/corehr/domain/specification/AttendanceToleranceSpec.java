@@ -2,7 +2,6 @@ package trazzo.back.corehr.domain.specification;
 
 import java.time.LocalTime;
 import java.util.List;
-import trazzo.back.corehr.domain.model.ToleranciaType;
 
 public class AttendanceToleranceSpec {
 

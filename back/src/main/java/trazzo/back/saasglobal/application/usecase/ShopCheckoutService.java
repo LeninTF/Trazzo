@@ -125,7 +125,7 @@ public class ShopCheckoutService implements ShopCheckoutUseCase {
     }
 
     private String deriveUniqueSubDomain(String companyName) {
-        String base = companyName.toLowerCase().replaceAll("[^a-z0-9]+", "-").replaceAll("(^-+)|(-+$)", "");
+        String base = companyName.toLowerCase().replaceAll("[^a-z0-9]+", "-").replaceAll("^-|-$", "");
         if (base.isBlank()) {
             throw new TenantValidationException("companyName does not yield a usable subDomain: " + companyName);
         }

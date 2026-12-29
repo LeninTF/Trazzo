@@ -41,6 +41,8 @@ import trazzo.back.saasglobal.infrastructure.adapters.in.web.dto.ErrorResponse.V
 public class SaasGlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(SaasGlobalExceptionHandler.class);
+    private static final String VALIDATION_ERROR_TITLE = "Validation Error";
+    private static final String CONFLICT_TITLE = "Conflict";
 
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ErrorResponse> handleIllegalArgument(IllegalArgumentException ex) {
@@ -60,35 +62,35 @@ public class SaasGlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleTenantValidation(TenantValidationException ex) {
         log.warn("Tenant validation error: {}", ex.getMessage());
         return ResponseEntity.badRequest()
-                .body(new ErrorResponse(HttpStatus.BAD_REQUEST.value(), "Validation Error", ex.getMessage()));
+                .body(new ErrorResponse(HttpStatus.BAD_REQUEST.value(), VALIDATION_ERROR_TITLE, ex.getMessage()));
     }
 
     @ExceptionHandler(UserValidationException.class)
     public ResponseEntity<ErrorResponse> handleUserValidation(UserValidationException ex) {
         log.warn("User validation error: {}", ex.getMessage());
         return ResponseEntity.badRequest()
-                .body(new ErrorResponse(HttpStatus.BAD_REQUEST.value(), "Validation Error", ex.getMessage()));
+                .body(new ErrorResponse(HttpStatus.BAD_REQUEST.value(), VALIDATION_ERROR_TITLE, ex.getMessage()));
     }
 
     @ExceptionHandler(TenantAlreadyActivatedException.class)
     public ResponseEntity<ErrorResponse> handleTenantAlreadyActivated(TenantAlreadyActivatedException ex) {
         log.warn("Tenant already activated: {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body(new ErrorResponse(HttpStatus.CONFLICT.value(), "Conflict", ex.getMessage()));
+                .body(new ErrorResponse(HttpStatus.CONFLICT.value(), CONFLICT_TITLE, ex.getMessage()));
     }
 
     @ExceptionHandler(InvalidSubscriptionTransitionException.class)
     public ResponseEntity<ErrorResponse> handleInvalidSubscriptionTransition(InvalidSubscriptionTransitionException ex) {
         log.warn("Invalid subscription transition: {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body(new ErrorResponse(HttpStatus.CONFLICT.value(), "Conflict", ex.getMessage()));
+                .body(new ErrorResponse(HttpStatus.CONFLICT.value(), CONFLICT_TITLE, ex.getMessage()));
     }
 
     @ExceptionHandler(InvalidTenantTransitionException.class)
     public ResponseEntity<ErrorResponse> handleInvalidTenantTransition(InvalidTenantTransitionException ex) {
         log.warn("Invalid tenant transition: {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body(new ErrorResponse(HttpStatus.CONFLICT.value(), "Conflict", ex.getMessage()));
+                .body(new ErrorResponse(HttpStatus.CONFLICT.value(), CONFLICT_TITLE, ex.getMessage()));
     }
 
     @ExceptionHandler(RequestRateLimitException.class)
@@ -102,7 +104,7 @@ public class SaasGlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleRoleInUse(RoleInUseException ex) {
         log.warn("Role in use: {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body(new ErrorResponse(HttpStatus.CONFLICT.value(), "Conflict", ex.getMessage()));
+                .body(new ErrorResponse(HttpStatus.CONFLICT.value(), CONFLICT_TITLE, ex.getMessage()));
     }
 
     // @PreAuthorize failures throw here (method security is AOP-based, invoked inside the
@@ -120,7 +122,7 @@ public class SaasGlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleDataIntegrity(DataIntegrityViolationException ex) {
         log.warn("Data integrity violation: {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body(new ErrorResponse(HttpStatus.CONFLICT.value(), "Conflict", "A resource with the same key already exists"));
+                .body(new ErrorResponse(HttpStatus.CONFLICT.value(), CONFLICT_TITLE, "A resource with the same key already exists"));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -129,7 +131,7 @@ public class SaasGlobalExceptionHandler {
                 .map(fieldError -> new ValidationDetail(fieldError.getField(), fieldError.getDefaultMessage()))
                 .toList();
         return ResponseEntity.badRequest()
-                .body(new ErrorResponse(HttpStatus.BAD_REQUEST.value(), "Validation Error",
+                .body(new ErrorResponse(HttpStatus.BAD_REQUEST.value(), VALIDATION_ERROR_TITLE,
                         "Validation failed for one or more fields", details));
     }
 

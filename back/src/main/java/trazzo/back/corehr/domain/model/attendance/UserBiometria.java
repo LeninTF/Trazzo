@@ -1,6 +1,7 @@
 package trazzo.back.corehr.domain.model.attendance;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -61,7 +62,7 @@ public class UserBiometria extends BaseDomainModel {
             String tagBase64,
             LocalDateTime capturadoEn
     ) {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.systemDefault());
         return new UserBiometria(null, tenantUserId, deviceId, deviceCode, fingerIndex,
                 encryptedTemplateBase64, encryptedAesKeyBase64, ivBase64, tagBase64,
                 capturadoEn, true, now, now);

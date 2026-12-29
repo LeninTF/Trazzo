@@ -38,20 +38,10 @@ public class SourceAfisMatchingAdapter implements BiometricMatchingPort {
             double bestScore = 0;
 
             for (UserBiometria enrolled : enrolledTemplates) {
-                try {
-                    byte[] enrolledBytes = decryptStoredTemplate(enrolled);
-                    if (enrolledBytes == null) continue;
-
-                    FingerprintTemplate enrolledTemplate = new FingerprintTemplate(enrolledBytes);
-                    FingerprintMatcher matcher = new FingerprintMatcher(enrolledTemplate);
-                    double score = matcher.match(probe);
-
-                    if (score > bestScore) {
-                        bestScore = score;
-                        bestResult = BiometricIdentifyResult.match(enrolled.getTenantUserId(), (int) score);
-                    }
-                } catch (Exception e) {
-                    log.debug("Failed to match enrolled template for user {}: {}", enrolled.getTenantUserId(), e.getMessage());
+                double score = scoreAgainst(probe, enrolled);
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestResult = BiometricIdentifyResult.match(enrolled.getTenantUserId(), (int) score);
                 }
             }
 
@@ -62,6 +52,20 @@ public class SourceAfisMatchingAdapter implements BiometricMatchingPort {
         } catch (Exception e) {
             log.error("Biometric matching error: {}", e.getMessage());
             return Optional.empty();
+        }
+    }
+
+    /** Devuelve 0 (sin coincidencia) si la plantilla enrolada no se puede descifrar o comparar. */
+    private double scoreAgainst(FingerprintTemplate probe, UserBiometria enrolled) {
+        try {
+            byte[] enrolledBytes = decryptStoredTemplate(enrolled);
+            if (enrolledBytes.length == 0) {
+                return 0;
+            }
+            return new FingerprintMatcher(new FingerprintTemplate(enrolledBytes)).match(probe);
+        } catch (Exception e) {
+            log.debug("Failed to match enrolled template for user {}: {}", enrolled.getTenantUserId(), e.getMessage());
+            return 0;
         }
     }
 
@@ -93,7 +97,7 @@ public class SourceAfisMatchingAdapter implements BiometricMatchingPort {
             return aesCipher.doFinal(combined);
         } catch (Exception e) {
             log.debug("Failed to decrypt stored template: {}", e.getMessage());
-            return null;
+            return new byte[0];
         }
     }
 }

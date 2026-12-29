@@ -11,6 +11,7 @@ import java.security.NoSuchAlgorithmException;
 import java.security.PrivateKey;
 import java.security.PublicKey;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Base64;
 
@@ -21,7 +22,6 @@ public class RsaKeyProviderAdapter implements CryptoKeyProviderPort {
     private KeyPair keyPair;
     private String kid;
     private String publicKeyPem;
-    private LocalDateTime createdAt;
 
     @PostConstruct
     public void init() {
@@ -29,9 +29,8 @@ public class RsaKeyProviderAdapter implements CryptoKeyProviderPort {
             KeyPairGenerator generator = KeyPairGenerator.getInstance("RSA");
             generator.initialize(2048);
             this.keyPair = generator.generateKeyPair();
-            this.kid = "key-" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd-HHmmss"));
+            this.kid = "key-" + LocalDateTime.now(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("yyyy-MM-dd-HHmmss"));
             this.publicKeyPem = encodePem(keyPair.getPublic());
-            this.createdAt = LocalDateTime.now();
             log.info("RSA-2048 KeyPair generated. kid={}", this.kid);
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException("Failed to generate RSA KeyPair", e);

@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 @Entity
 @Table(name = "auditoria_sistema")
@@ -62,7 +63,7 @@ public class SystemAuditEntity {
     @PrePersist
     protected void onCreate() {
         if (date == null) {
-            date = LocalDateTime.now();
+            date = LocalDateTime.now(ZoneId.systemDefault());
         }
     }
 }

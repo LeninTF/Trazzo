@@ -2,6 +2,7 @@ package trazzo.back.corehr.domain.model.schedule;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -21,7 +22,7 @@ public class Tolerancia {
     private boolean activo;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    transient Clock clock = Clock.systemDefaultZone();
+    Clock clock = Clock.systemDefaultZone();
 
     private Tolerancia(
             Long id,
@@ -46,7 +47,7 @@ public class Tolerancia {
     }
 
     public static Tolerancia create(Long scheduleId, String name, ToleranciaType type, Integer minutes, String description) {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.systemDefault());
         return new Tolerancia(null, scheduleId, name, type, minutes, description, true, now, now);
     }
 

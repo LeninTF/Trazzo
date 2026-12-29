@@ -14,7 +14,7 @@ public abstract class BaseDomainModel {
     private Long id;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    protected transient Clock clock = Clock.systemDefaultZone();
+    protected Clock clock = Clock.systemDefaultZone();
 
     protected BaseDomainModel(Long id, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;

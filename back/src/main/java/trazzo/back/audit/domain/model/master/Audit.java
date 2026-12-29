@@ -16,7 +16,9 @@ public class Audit {
     private Map<String, Object> newValue;
     private LocalDateTime createdAt;
 
-    public Audit() {}
+    public Audit() {
+        // Vacío a propósito: restore() completa los campos.
+    }
 
     public static Audit restore(
             String id, String entity, String entityId, Action action,

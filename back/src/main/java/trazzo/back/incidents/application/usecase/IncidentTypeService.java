@@ -52,7 +52,7 @@ public class IncidentTypeService implements IncidentTypeUseCase {
             type.updateDescription(command.descripcion());
         }
         if (command.activo() != null) {
-            if (command.activo()) {
+            if (Boolean.TRUE.equals(command.activo())) {
                 type.activate();
             } else {
                 type.deactivate();

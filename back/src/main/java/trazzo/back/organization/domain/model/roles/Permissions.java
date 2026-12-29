@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import trazzo.back.organization.domain.OrgValidation;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.UUID;
 
 @Getter
@@ -30,7 +31,7 @@ public class Permissions {
     }
 
     public static Permissions create(String name, String description, String masterFeaturesCode) {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.systemDefault());
         return new Permissions(UUID.randomUUID().toString(), name, description, masterFeaturesCode, now, now);
     }
 
@@ -43,7 +44,7 @@ public class Permissions {
         this.name = OrgValidation.requireText(name, "name");
         this.description = description;
         this.masterFeaturesCode = masterFeaturesCode;
-        this.updatedAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now(ZoneId.systemDefault());
     }
 
 }

@@ -1,7 +1,7 @@
 package trazzo.back.corehr.infrastructure.adapters.out.enroll;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import trazzo.back.corehr.application.dto.result.UserBiometriaResult;
 import trazzo.back.corehr.application.port.out.DeviceRepositoryPort;
 import trazzo.back.corehr.application.port.out.TenantUserPort;
@@ -10,9 +10,10 @@ import trazzo.back.corehr.domain.model.attendance.UserBiometria;
 
 import java.util.Optional;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.UUID;
 
-@Component
+@Service
 @RequiredArgsConstructor
 public class EnrollService {
 
@@ -38,7 +39,7 @@ public class EnrollService {
         }
 
         var enrollToken = UUID.randomUUID().toString();
-        var expiresAt = LocalDateTime.now().plusSeconds(120);
+        var expiresAt = LocalDateTime.now(ZoneId.systemDefault()).plusSeconds(120);
 
         var session = new EnrollSession(enrollToken, tenantUserId, deviceId, fingerIndex, device.getCode(), expiresAt);
         enrollSessionStore.createSession(session);

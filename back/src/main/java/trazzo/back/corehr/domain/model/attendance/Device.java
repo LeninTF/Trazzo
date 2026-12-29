@@ -1,6 +1,7 @@
 package trazzo.back.corehr.domain.model.attendance;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -43,7 +44,7 @@ public class Device {
     }
 
     public static Device create(String code, String name, String ip, Integer puerto, String ubicacion, Long branchId) {
-        return new Device(null, code, name, ip, puerto, ubicacion, branchId, true, LocalDateTime.now());
+        return new Device(null, code, name, ip, puerto, ubicacion, branchId, true, LocalDateTime.now(ZoneId.systemDefault()));
     }
 
     public static Device restore(

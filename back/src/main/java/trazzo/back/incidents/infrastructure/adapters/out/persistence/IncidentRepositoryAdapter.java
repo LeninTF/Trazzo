@@ -26,6 +26,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class IncidentRepositoryAdapter implements IncidentRepositoryPort {
 
+    private static final String FIELD_CREATED_AT = "createdAt";
     private final IncidentSpringDataRepository incidentRepo;
     private final IncidentEvidenceSpringDataRepository evidenceRepo;
     private final IncidentPermissionSpringDataRepository permissionRepo;
@@ -131,7 +132,7 @@ public class IncidentRepositoryAdapter implements IncidentRepositoryPort {
 
     private Sort parseSort(String sort) {
         if (sort == null || sort.isBlank()) {
-            return Sort.by(Sort.Direction.DESC, "createdAt");
+            return Sort.by(Sort.Direction.DESC, FIELD_CREATED_AT);
         }
         var parts = sort.split(",");
         var field = mapSortField(parts[0].trim());
@@ -142,10 +143,10 @@ public class IncidentRepositoryAdapter implements IncidentRepositoryPort {
 
     private String mapSortField(String field) {
         return switch (field) {
-            case "created_at", "createdAt" -> "createdAt";
+            case "created_at", FIELD_CREATED_AT -> FIELD_CREATED_AT;
             case "updated_at", "updatedAt" -> "updatedAt";
             case "state" -> "state";
-            default -> "createdAt";
+            default -> FIELD_CREATED_AT;
         };
     }
 }

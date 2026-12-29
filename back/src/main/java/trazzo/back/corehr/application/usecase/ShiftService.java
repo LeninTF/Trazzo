@@ -58,7 +58,7 @@ public class ShiftService implements ShiftUseCase {
 
     @Override
     public void deleteById(Long id) {
-        var shift = shiftRepository.findById(id)
+        shiftRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Turno no encontrado: " + id));
         if (scheduleRepository.countActiveSchedulesByShiftId(id) > 0) {
             throw new IllegalStateException("El turno tiene schedules o asignaciones activas. No se puede eliminar.");

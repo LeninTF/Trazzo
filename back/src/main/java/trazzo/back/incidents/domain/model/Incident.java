@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -42,7 +43,7 @@ public class Incident {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     @JsonIgnore
-    transient Clock clock = Clock.systemDefaultZone();
+    Clock clock = Clock.systemDefaultZone();
 
     private Incident(
             Integer id,
@@ -86,7 +87,7 @@ public class Incident {
     }
 
     public static Incident create(Integer tenantUserId, Integer incidentTypeId, String comment) {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.systemDefault());
         Incident incident = new Incident(
                 null,
                 tenantUserId,

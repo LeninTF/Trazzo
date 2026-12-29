@@ -17,7 +17,7 @@ public class RequestRecordJdbcRepositoryAdapter implements RequestRecordReposito
     private final JdbcTemplate jdbc;
 
     @Override
-    public RequestRecord save(RequestRecord record) {
+    public RequestRecord save(RequestRecord requestRecord) {
         Integer id = jdbc.queryForObject(
                 """
                 INSERT INTO requests_record (request_id, status, user_id, change_reason, created_at)
@@ -25,13 +25,13 @@ public class RequestRecordJdbcRepositoryAdapter implements RequestRecordReposito
                 RETURNING id
                 """,
                 Integer.class,
-                record.getRequestId(),
-                record.getStatus(),
-                record.getUserId(),
-                record.getChangeReason(),
-                record.getCreatedAt());
-        return RequestRecord.restore(id, record.getRequestId(), record.getStatus(),
-                record.getUserId(), record.getChangeReason(), record.getCreatedAt());
+                requestRecord.getRequestId(),
+                requestRecord.getStatus(),
+                requestRecord.getUserId(),
+                requestRecord.getChangeReason(),
+                requestRecord.getCreatedAt());
+        return RequestRecord.restore(id, requestRecord.getRequestId(), requestRecord.getStatus(),
+                requestRecord.getUserId(), requestRecord.getChangeReason(), requestRecord.getCreatedAt());
     }
 
     @Override

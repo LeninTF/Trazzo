@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import trazzo.back.organization.domain.OrgValidation;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.UUID;
 
 @Getter
@@ -28,7 +29,7 @@ public class Role {
     }
 
     public static Role create(String name, String description) {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.systemDefault());
         return new Role(UUID.randomUUID().toString(), name, description, now, now);
     }
 
@@ -40,7 +41,7 @@ public class Role {
     public void update(String name, String description) {
         this.name = OrgValidation.requireText(name, "name");
         this.description = description;
-        this.updatedAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now(ZoneId.systemDefault());
     }
 
 }

@@ -23,6 +23,8 @@ public class TenantUserJdbcAdapter implements TenantUserPort {
 
     private final JdbcTemplate jdbc;
 
+    private static final String COL_EMAIL = "email";
+
     private static final String BASIC_INFO_SQL = """
             SELECT tu.id, p.name, p.father_surname, p.mother_surname, u.email, u.phone
             FROM tenant_user tu
@@ -65,7 +67,7 @@ public class TenantUserJdbcAdapter implements TenantUserPort {
                         rs.getString("name"),
                         rs.getString("father_surname"),
                         rs.getString("mother_surname"),
-                        rs.getString("email"),
+                        rs.getString(COL_EMAIL),
                         rs.getString("phone")
                 ), tenantUserId).stream().findFirst();
     }
@@ -301,7 +303,7 @@ public class TenantUserJdbcAdapter implements TenantUserPort {
             }
             var col = switch (field) {
                 case "name" -> "p.name";
-                case "email" -> "u.email";
+                case COL_EMAIL -> "u.email";
                 case "createdAt", "created_at" -> "tu.created_at";
                 case "updatedAt", "updated_at" -> "tu.updated_at";
                 default -> "tu.created_at";
@@ -318,7 +320,7 @@ public class TenantUserJdbcAdapter implements TenantUserPort {
             var updatedAt = rs.getTimestamp("updated_at");
             return new TenantUserProfileProjection(
                     rs.getLong("id"),
-                    rs.getString("email"),
+                    rs.getString(COL_EMAIL),
                     rs.getString("phone"),
                     rs.getString("state"),
                     rs.getBoolean("must_change_password"),

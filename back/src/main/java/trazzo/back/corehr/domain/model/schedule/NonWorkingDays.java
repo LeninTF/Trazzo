@@ -2,6 +2,7 @@ package trazzo.back.corehr.domain.model.schedule;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -26,7 +27,7 @@ public class NonWorkingDays {
     }
 
     public static NonWorkingDays create(LocalDate date, String description, boolean isRecurring) {
-        return new NonWorkingDays(null, date, description, isRecurring, LocalDateTime.now());
+        return new NonWorkingDays(null, date, description, isRecurring, LocalDateTime.now(ZoneId.systemDefault()));
     }
 
     public static NonWorkingDays restore(Long id, LocalDate date, String description, boolean isRecurring, LocalDateTime createdAt) {

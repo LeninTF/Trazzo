@@ -14,15 +14,16 @@ import trazzo.back.saasglobal.application.port.out.UserRepositoryPort;
 import trazzo.back.saasglobal.domain.model.iam.User;
 
 import java.time.LocalDateTime;
-import java.util.Collection;
+import java.time.ZoneId;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 public class TenantUserService implements TenantUserUseCase {
+
+    private static final String NOT_FOUND_MESSAGE = "TenantUser not found: ";
 
     private final TenantUserPort tenantUserPort;
     private final UserRepositoryPort userRepository;
@@ -70,7 +71,7 @@ public class TenantUserService implements TenantUserUseCase {
     @Override
     public TenantUserProfileResult update(Long id, CreateTenantUserCommand command) {
         var projection = tenantUserPort.findProfileById(id)
-                .orElseThrow(() -> new IllegalArgumentException("TenantUser not found: " + id));
+                .orElseThrow(() -> new IllegalArgumentException(NOT_FOUND_MESSAGE + id));
 
         if (projection.roleId() != null) {
             tenantUserPort.removeRole(id);
@@ -86,7 +87,7 @@ public class TenantUserService implements TenantUserUseCase {
     @Override
     public TenantUserProfileResult patch(Long id, PatchTenantUserCommand command) {
         var projection = tenantUserPort.findProfileById(id)
-                .orElseThrow(() -> new IllegalArgumentException("TenantUser not found: " + id));
+                .orElseThrow(() -> new IllegalArgumentException(NOT_FOUND_MESSAGE + id));
 
         if (command.name() != null || command.fatherSurname() != null || command.motherSurname() != null) {
             tenantUserPort.updatePerson(
@@ -111,16 +112,16 @@ public class TenantUserService implements TenantUserUseCase {
 
     @Override
     public SoftDeleteResult delete(Long id) {
-        var projection = tenantUserPort.findProfileById(id)
-                .orElseThrow(() -> new IllegalArgumentException("TenantUser not found: " + id));
+        tenantUserPort.findProfileById(id)
+                .orElseThrow(() -> new IllegalArgumentException(NOT_FOUND_MESSAGE + id));
         tenantUserPort.softDelete(id);
-        return new SoftDeleteResult(id, "INACTIVO", LocalDateTime.now());
+        return new SoftDeleteResult(id, "INACTIVO", LocalDateTime.now(ZoneId.systemDefault()));
     }
 
     @Override
     public TenantUserProfileResult assignRole(Long id, String roleId) {
         tenantUserPort.findProfileById(id)
-                .orElseThrow(() -> new IllegalArgumentException("TenantUser not found: " + id));
+                .orElseThrow(() -> new IllegalArgumentException(NOT_FOUND_MESSAGE + id));
         tenantUserPort.assignRole(id, roleId);
         return findById(id)
                 .orElseThrow(() -> new IllegalStateException("Failed to retrieve tenant user after role assignment"));
@@ -129,7 +130,7 @@ public class TenantUserService implements TenantUserUseCase {
     @Override
     public void changePassword(Long id, String currentPassword, String newPassword) {
         var projection = tenantUserPort.findProfileById(id)
-                .orElseThrow(() -> new IllegalArgumentException("TenantUser not found: " + id));
+                .orElseThrow(() -> new IllegalArgumentException(NOT_FOUND_MESSAGE + id));
         if (newPassword == null || newPassword.isBlank()) {
             throw new IllegalArgumentException("New password is required");
         }
@@ -142,7 +143,7 @@ public class TenantUserService implements TenantUserUseCase {
                 user.getId(), user.getPersonId(), user.getTenantId(), user.getEmail(),
                 user.getPhone(), passwordEncoder.encode(newPassword),
                 user.getRoles(), user.getPermissionCodes(), false,
-                user.getCreatedAt(), LocalDateTime.now(), null
+                user.getCreatedAt(), LocalDateTime.now(ZoneId.systemDefault()), null
         ));
     }
 
@@ -161,9 +162,8 @@ public class TenantUserService implements TenantUserUseCase {
 
     @Override
     public TenantUserProfileResult patchMe(String masterUserId, String phone, String imgUrl) {
-        var projection = findMe(masterUserId)
+        return findMe(masterUserId)
                 .orElseThrow(() -> new IllegalArgumentException("TenantUser not found for user: " + masterUserId));
-        return projection;
     }
 
     private String generateTemporaryPassword() {

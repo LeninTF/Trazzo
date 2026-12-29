@@ -3,6 +3,7 @@ package trazzo.back.corehr.domain.model.employee;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -20,7 +21,7 @@ public class TenantUserDepartment {
     private LocalDate endDate;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    transient Clock clock = Clock.systemDefaultZone();
+    Clock clock = Clock.systemDefaultZone();
 
     private TenantUserDepartment(
             Long id,
@@ -43,7 +44,7 @@ public class TenantUserDepartment {
     }
 
     public static TenantUserDepartment create(Long tenantUserId, Long departmentId, boolean isPrimary, LocalDate startDate, LocalDate endDate) {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.systemDefault());
         return new TenantUserDepartment(null, tenantUserId, departmentId, isPrimary, startDate, endDate, now, now);
     }
 
