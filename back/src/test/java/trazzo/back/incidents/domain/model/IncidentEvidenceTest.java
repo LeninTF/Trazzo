@@ -340,4 +340,29 @@ class IncidentEvidenceTest {
         assertEquals("pdf", evidence.getMimeType());
     }
 
+    @Test
+    void restoreUsesDeletedAtAsUploadDateWhenNoOtherDateExists() {
+        var deletedAt = LocalDateTime.of(2020, 1, 1, 0, 0);
+
+        var evidence = IncidentEvidence.restore(
+                1, 1, "doc.pdf", "http://url", "pdf", 100,
+                true, deletedAt, null, null
+        );
+
+        assertEquals(deletedAt, evidence.getUploadedAt());
+    }
+
+    @Test
+    void restoreStampsUploadDateNowWhenNoDateExists() {
+        var before = LocalDateTime.now(ZoneId.systemDefault());
+
+        var evidence = IncidentEvidence.restore(
+                1, 1, "doc.pdf", "http://url", "pdf", 100,
+                false, null, null, null
+        );
+
+        var after = LocalDateTime.now(ZoneId.systemDefault());
+        assertFalse(evidence.getUploadedAt().isBefore(before));
+        assertFalse(evidence.getUploadedAt().isAfter(after));
+    }
 }

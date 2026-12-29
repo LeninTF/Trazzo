@@ -9,7 +9,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import trazzo.back.corehr.application.port.out.CryptoKeyProviderPort;
-import trazzo.back.corehr.domain.model.attendance.BiometricIdentifyResult;
 import trazzo.back.corehr.domain.model.attendance.UserBiometria;
 
 import javax.crypto.Cipher;
@@ -234,5 +233,17 @@ class SourceAfisMatchingAdapterTest {
     void identify_withProbeCausingTemplateParseError_shouldReturnEmpty() {
         var result = adapter.identify(new byte[]{1, 2, 3}, List.of(), 40);
         assertThat(result).isEmpty();
+    }
+
+    @Test
+    void identify_withDecryptedButUnparseableTemplate_shouldSkipItAndMatchTheNext() throws Exception {
+        when(cryptoKeyProvider.getPrivateKey()).thenReturn(privateKey);
+        var corrupt = createEnrolledBiometria("not-a-template".getBytes());
+        var valid = createEnrolledBiometria(templateBytes);
+
+        var result = adapter.identify(templateBytes, List.of(corrupt, valid), 1);
+
+        assertThat(result).isPresent();
+        assertThat(result.get().tenantUserId()).isEqualTo(100L);
     }
 }

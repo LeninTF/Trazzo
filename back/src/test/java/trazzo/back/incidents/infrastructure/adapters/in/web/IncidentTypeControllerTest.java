@@ -17,8 +17,6 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
-import trazzo.back.incidents.application.dto.command.CreateIncidentTypeCommand;
-import trazzo.back.incidents.application.dto.command.PatchIncidentTypeCommand;
 import trazzo.back.incidents.application.dto.result.IncidentTypeResult;
 import trazzo.back.incidents.application.dto.result.PaginatedResult;
 import trazzo.back.incidents.application.port.in.IncidentTypeUseCase;

@@ -3,8 +3,8 @@ package trazzo.back.corehr.infrastructure.adapters.out.notification;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.mockito.ArgumentMatchers.anyMap;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
@@ -21,24 +21,36 @@ class ResendAttendanceNotificationAdapterTest {
     }
 
     @Test
-    void notifyTardanza_shouldSkipWhenApiKeyIsBlank() {
+    void notifyTardanza_shouldSkipWhenApiKeyIsBlank() throws Exception {
         var adapter = new ResendAttendanceNotificationAdapter("", "from@test.com");
+        RestClient restClient = mock(RestClient.class);
+        injectRestClient(adapter, restClient);
 
         adapter.notifyTardanza("to@test.com", "Juan Perez", 15, LocalDate.of(2025, 1, 15));
+
+        verifyNoInteractions(restClient);
     }
 
     @Test
-    void notifyTardanza_shouldSkipWhenApiKeyIsNull() {
+    void notifyTardanza_shouldSkipWhenApiKeyIsNull() throws Exception {
         var adapter = new ResendAttendanceNotificationAdapter(null, "from@test.com");
+        RestClient restClient = mock(RestClient.class);
+        injectRestClient(adapter, restClient);
 
         adapter.notifyTardanza("to@test.com", "Juan Perez", 15, LocalDate.of(2025, 1, 15));
+
+        verifyNoInteractions(restClient);
     }
 
     @Test
-    void notifyTardanza_shouldSkipWhenToEmailIsNull() {
+    void notifyTardanza_shouldSkipWhenToEmailIsNull() throws Exception {
         var adapter = new ResendAttendanceNotificationAdapter("re_key_xxx", "from@test.com");
+        RestClient restClient = mock(RestClient.class);
+        injectRestClient(adapter, restClient);
 
         adapter.notifyTardanza(null, "Juan Perez", 15, LocalDate.of(2025, 1, 15));
+
+        verifyNoInteractions(restClient);
     }
 
     @Test

@@ -7,7 +7,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import trazzo.back.incidents.application.dto.command.CreateIncidentTypeCommand;
 import trazzo.back.incidents.application.dto.command.PatchIncidentTypeCommand;
-import trazzo.back.incidents.application.dto.result.IncidentTypeResult;
 import trazzo.back.incidents.application.port.out.IncidentTypeRepositoryPort;
 import trazzo.back.incidents.domain.model.IncidentType;
 

@@ -6,7 +6,6 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import jakarta.servlet.FilterChain;
-import java.io.IOException;
 import java.sql.DatabaseMetaData;
 import java.sql.Connection;
 import java.sql.SQLException;

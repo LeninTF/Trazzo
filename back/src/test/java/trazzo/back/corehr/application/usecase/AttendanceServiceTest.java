@@ -6,7 +6,6 @@ import static org.mockito.Mockito.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import trazzo.back.corehr.application.dto.command.PatchAttendanceCommand;
-import trazzo.back.corehr.application.dto.result.PaginatedResult;
 import trazzo.back.corehr.application.port.out.AttendanceRepositoryPort;
 import trazzo.back.corehr.application.port.out.EventPublisherPort;
 import trazzo.back.corehr.domain.model.AttendanceState;

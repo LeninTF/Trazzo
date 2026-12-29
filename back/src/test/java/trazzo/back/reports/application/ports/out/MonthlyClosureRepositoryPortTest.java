@@ -17,22 +17,22 @@ class MonthlyClosureRepositoryPortTest {
 
     @Test
     void shouldDefineSaveMethod() throws NoSuchMethodException {
-        MonthlyClosureRepositoryPort.class.getDeclaredMethod("save", MonthlyClosure.class);
+        assertNotNull(MonthlyClosureRepositoryPort.class.getDeclaredMethod("save", MonthlyClosure.class));
     }
 
     @Test
     void shouldDefineFindByIdMethod() throws NoSuchMethodException {
-        MonthlyClosureRepositoryPort.class.getDeclaredMethod("findById", UUID.class);
+        assertNotNull(MonthlyClosureRepositoryPort.class.getDeclaredMethod("findById", UUID.class));
     }
 
     @Test
     void shouldDefineFindAllMethod() throws NoSuchMethodException {
-        MonthlyClosureRepositoryPort.class.getDeclaredMethod("findAll");
+        assertNotNull(MonthlyClosureRepositoryPort.class.getDeclaredMethod("findAll"));
     }
 
     @Test
     void shouldDefineFindByMonthAndYearMethod() throws NoSuchMethodException {
-        MonthlyClosureRepositoryPort.class.getDeclaredMethod("findByMonthAndYear", int.class, int.class);
+        assertNotNull(MonthlyClosureRepositoryPort.class.getDeclaredMethod("findByMonthAndYear", int.class, int.class));
     }
 
     @Test

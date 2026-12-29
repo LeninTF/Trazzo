@@ -197,7 +197,6 @@ class CloudflareR2StorageAdapterTest {
 
     @Test
     void downloadFileShouldReturnStream() {
-        byte[] content = "evidence-bytes".getBytes();
         @SuppressWarnings("unchecked")
         ResponseInputStream<GetObjectResponse> responseStream = mock(ResponseInputStream.class);
         when(s3Client.getObject(any(GetObjectRequest.class))).thenReturn(responseStream);

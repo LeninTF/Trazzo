@@ -7,7 +7,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
-import trazzo.back.audit.domain.model.tenant.SystemAudit;
 import trazzo.back.audit.infrastructure.adapters.out.persistence.entity.SystemAuditEntity;
 import trazzo.back.audit.infrastructure.adapters.out.persistence.repository.SystemAuditJpaRepository;
 
@@ -123,7 +122,6 @@ class SystemAuditRepositoryAdapterTest {
 
     @Test
     void count_shouldFilterByModule() {
-        var entity1 = createEntity();
         var entity2 = createEntity();
         entity2.setId(2L);
         entity2.setModulo("Roles");

@@ -15,7 +15,7 @@ class EmployeeAttendanceSummaryPortTest {
 
     @Test
     void shouldDefineGetMonthlySummariesMethod() throws NoSuchMethodException {
-        EmployeeAttendanceSummaryPort.class.getDeclaredMethod("getMonthlySummaries", int.class, int.class);
+        assertNotNull(EmployeeAttendanceSummaryPort.class.getDeclaredMethod("getMonthlySummaries", int.class, int.class));
     }
 
     @Test

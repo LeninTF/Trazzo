@@ -7,7 +7,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import trazzo.back.corehr.application.dto.command.CreateNonWorkingDayCommand;
 import trazzo.back.corehr.application.dto.command.PatchNonWorkingDayCommand;
-import trazzo.back.corehr.application.dto.result.PaginatedResult;
 import trazzo.back.corehr.application.port.out.NonWorkingDaysRepositoryPort;
 import trazzo.back.corehr.domain.model.schedule.NonWorkingDays;
 

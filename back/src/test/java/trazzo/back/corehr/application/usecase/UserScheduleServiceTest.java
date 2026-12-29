@@ -6,7 +6,6 @@ import static org.mockito.Mockito.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import trazzo.back.corehr.application.dto.command.CreateUserScheduleCommand;
-import trazzo.back.corehr.application.dto.result.ScheduleResult;
 import trazzo.back.corehr.application.port.out.ScheduleRepositoryPort;
 import trazzo.back.corehr.application.port.out.TenantUserPort;
 import trazzo.back.corehr.application.port.out.UserScheduleRepositoryPort;

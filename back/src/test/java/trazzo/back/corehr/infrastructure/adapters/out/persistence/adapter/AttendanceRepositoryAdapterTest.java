@@ -15,7 +15,6 @@ import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import trazzo.back.corehr.domain.model.AttendanceState;
 import trazzo.back.corehr.domain.model.attendance.Attendance;
 import trazzo.back.corehr.infrastructure.adapters.out.persistence.entity.AttendanceEntity;
-import trazzo.back.corehr.infrastructure.adapters.out.persistence.mapper.AttendanceMapper;
 import trazzo.back.corehr.infrastructure.adapters.out.persistence.repository.AttendanceJpaRepository;
 
 import java.sql.ResultSet;
@@ -583,5 +582,15 @@ class AttendanceRepositoryAdapterTest {
         var params = paramsCaptor.getValue();
         assertThat(params.getValue("offset")).isEqualTo(0);
         assertThat(params.getValue("limit")).isEqualTo(10);
+    }
+
+    @Test
+    void findAll_withUnknownSortField_shouldFallBackToCreatedAt() {
+        when(attendanceRepo.findAll(PageRequest.of(0, 10, Sort.by(Sort.Direction.ASC, "createdAt"))))
+                .thenReturn(new PageImpl<>(List.of(createEntity())));
+
+        var result = adapter.findAll("day", null, null, null, null, null, null, null, 0, 10, "unknown,asc");
+
+        assertThat(result).hasSize(1);
     }
 }

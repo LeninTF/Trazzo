@@ -110,8 +110,6 @@ class UserBiometriaControllerTest {
 
     @Test
     void pendingEnroll_shouldReturn200WhenFound() throws Exception {
-        var pendingResponse = new trazzo.back.corehr.infrastructure.adapters.in.web.dto.PendingEnrollSessionResponse(
-                "token-abc", 10L, "DVC-001", 5L, 2, NOW.plusSeconds(120));
         when(userBiometriaUseCase.findPendingEnrollSession("DVC-001"))
                 .thenReturn(Optional.of(
                         new trazzo.back.corehr.infrastructure.adapters.out.enroll.EnrollSession("token-abc", 5L, 10L, 2, "DVC-001", NOW.plusSeconds(120))));

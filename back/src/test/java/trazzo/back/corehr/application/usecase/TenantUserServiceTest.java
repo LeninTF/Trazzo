@@ -9,18 +9,15 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import trazzo.back.corehr.application.dto.command.CreateTenantUserCommand;
 import trazzo.back.corehr.application.dto.command.PatchTenantUserCommand;
 import trazzo.back.corehr.application.dto.result.SoftDeleteResult;
-import trazzo.back.corehr.application.dto.result.TenantUserProfileResult;
 import trazzo.back.corehr.application.port.out.TenantUserPort;
 import trazzo.back.corehr.application.port.out.TenantUserPort.TenantUserProfileProjection;
 import trazzo.back.saasglobal.application.port.out.UserRepositoryPort;
 import trazzo.back.saasglobal.domain.model.iam.User;
 
 import java.time.LocalDateTime;
-import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 import java.util.UUID;
 
 class TenantUserServiceTest {
@@ -29,8 +26,6 @@ class TenantUserServiceTest {
     private UserRepositoryPort userRepository;
     private PasswordEncoder passwordEncoder;
     private TenantUserService service;
-
-    private final TenantUserPort.OrgAssignmentBundle EMPTY_ORG = new TenantUserPort.OrgAssignmentBundle(List.of(), List.of(), List.of());
 
     @BeforeEach
     void setUp() {
@@ -158,7 +153,6 @@ class TenantUserServiceTest {
         var command = new CreateTenantUserCommand("DNI", "12345678", "Juan", "Perez", "Lopez",
                 "2000-01-01", null, "juan@test.com", "999999999", "role-1",
                 null, null, null);
-        var savedUserId = UUID.randomUUID();
 
         when(tenantUserPort.findPersonIdByDocument("DNI", "12345678")).thenReturn(Optional.empty());
         when(tenantUserPort.savePerson("DNI", "12345678", "Juan", "Perez", "Lopez")).thenReturn(1);
